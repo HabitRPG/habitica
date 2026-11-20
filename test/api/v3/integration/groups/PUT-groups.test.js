@@ -29,7 +29,7 @@ describe('PUT /group', () => {
       members: 1,
       upgradeToGroupPlan: true,
     });
-    adminUser = await generateUser({ 'permissions.moderator': true });
+    adminUser = await generateUser({ 'permissions.userSupport': true });
     groupToUpdate = group;
     leader = groupLeader;
     nonLeader = members[0]; // eslint-disable-line prefer-destructuring

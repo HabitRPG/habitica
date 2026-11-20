@@ -463,7 +463,7 @@ export default {
       return this.user._id === this.group.leader || this.user._id === this.group.leader._id;
     },
     isAdmin () {
-      return Boolean(this.hasPermission(this.user, 'moderator'));
+      return Boolean(this.hasPermission(this.user, 'userSupport'));
     },
     isLoadMoreAvailable () {
       // Only available if the current length of `members` is less than the

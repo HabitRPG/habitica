@@ -174,11 +174,6 @@ const permissionList = [
     description: 'Bailey CMS',
   },
   {
-    key: 'moderator',
-    name: 'Community Moderator',
-    description: 'Ban and mute users, access chat flags, manage social spaces',
-  },
-  {
     key: 'challengeAdmin',
     name: 'Challenge Admin',
     description: 'Can create official habitica challenges and admin all challenges',

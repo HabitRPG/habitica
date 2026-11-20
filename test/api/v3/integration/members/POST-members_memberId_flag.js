@@ -87,7 +87,7 @@ describe('POST /members/:memberId/flag', () => {
     });
 
     it('allows moderator to flag twice', async () => {
-      const moderator = await generateUser({ 'permissions.moderator': true });
+      const moderator = await generateUser({ 'permissions.userSupport': true });
       await moderator.post(`/members/${target._id}/flag`);
       await expect(moderator.post(`/members/${target._id}/flag`)).to.eventually.be.ok;
     });

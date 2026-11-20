@@ -157,7 +157,7 @@ api.getMemberByUsername = {
 
     const isRequestingUserBlocked = blocksArray.includes(user._id);
 
-    member.inbox.canReceive = !(member.inbox.optOut || isRequestingUserBlocked) || user.hasPermission('moderator');
+    member.inbox.canReceive = !(member.inbox.optOut || isRequestingUserBlocked) || user.hasPermission('userSupport');
 
     res.respond(200, member);
   },
@@ -806,7 +806,7 @@ api.clearUserFlags = {
     const validationErrors = req.validationErrors();
     if (validationErrors) throw validationErrors;
 
-    if (!user.hasPermission('moderator')) {
+    if (!user.hasPermission('userSupport')) {
       throw new BadRequest('Only a moderator may clear reports from a profile.');
     }
     const flaggedUser = await User.findOne(
