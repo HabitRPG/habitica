@@ -284,12 +284,6 @@ api.timeTravelAdjust = {
   url: '/debug/jump-time',
   middlewares: [ensureTimeTravelMode, authWithHeaders()],
   async handler (req, res) {
-    const { user } = res.locals;
-
-    if (!user.permissions.fullAccess) {
-      throw new BadRequest('You do not have permission to time travel.');
-    }
-
     const { offsetDays, reset, disable } = req.body;
     if (reset) {
       fakeClock();
