@@ -7,6 +7,7 @@ import baseModel from '../libs/baseModel';
 import { preenHistory } from '../libs/preening';
 
 const { Schema } = mongoose;
+const { MAX_DATE } = shared.constants;
 
 const discriminatorOptions = {
   discriminatorKey: 'type', // the key that distinguishes task types
@@ -391,6 +392,7 @@ export const DailySchema = new Schema(_.defaults({
       return moment.utc().toDate();
     },
     required: true,
+    validate: [v => v <= MAX_DATE, `Task start dates must be before ${MAX_DATE.toDateString()}`],
   },
   repeat: { // used only for 'weekly' frequency,
     m: { $type: Boolean, default: true },

@@ -8,6 +8,7 @@ import defaults from 'lodash/defaults';
 import invert from 'lodash/invert';
 import moment from 'moment';
 import 'moment-recur';
+import { MAX_DATE } from './constants';
 
 export const DAY_MAPPING = {
   0: 'su',
@@ -136,7 +137,7 @@ export function shouldDo (day, dailyTask, options = {}) {
     }
   }
 
-  if (dailyTask.frequency === 'daily') {
+  if (dailyTask.frequency === 'daily' && moment(startDate).isBefore(MAX_DATE)) {
     if (!dailyTask.everyX) return false; // error condition
     const schedule = moment(startDate).recur()
       .every(dailyTask.everyX).days();
@@ -151,7 +152,7 @@ export function shouldDo (day, dailyTask, options = {}) {
     }
 
     return schedule.matches(startOfDayWithCDSTime);
-  } if (dailyTask.frequency === 'weekly') {
+  } if (dailyTask.frequency === 'weekly' && moment(startDate).isBefore(MAX_DATE)) {
     let schedule = moment(startDate).recur();
 
     const differenceInWeeks = moment(startOfDayWithCDSTime).diff(moment(startDate), 'week');
@@ -176,7 +177,7 @@ export function shouldDo (day, dailyTask, options = {}) {
     }
 
     return schedule.matches(startOfDayWithCDSTime) && matchEveryX;
-  } if (dailyTask.frequency === 'monthly') {
+  } if (dailyTask.frequency === 'monthly' && moment(startDate).isBefore(MAX_DATE)) {
     let schedule = moment(startDate).recur();
 
     // Use startOf to ensure that we are always comparing month
@@ -232,7 +233,7 @@ export function shouldDo (day, dailyTask, options = {}) {
     }
 
     return schedule.matches(startOfDayWithCDSTime) && matchEveryX;
-  } if (dailyTask.frequency === 'yearly') {
+  } if (dailyTask.frequency === 'yearly' && moment(startDate).isBefore(MAX_DATE)) {
     let schedule = moment(startDate).recur();
 
     schedule = schedule.every(dailyTask.everyX).years();
