@@ -38,10 +38,6 @@
   </filter-sidebar>
 </template>
 
-<style scoped>
-
-</style>
-
 <script>
 import Checkbox from '@/components/ui/checkbox';
 import toggleSwitch from '@/components/ui/toggleSwitch';
