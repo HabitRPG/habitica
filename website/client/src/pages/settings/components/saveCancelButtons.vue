@@ -25,7 +25,6 @@
 </template>
 
 <style lang="scss" scoped>
-
 .buttons {
   align-items: center;
   display: flex;
