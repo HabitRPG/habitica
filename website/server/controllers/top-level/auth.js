@@ -26,20 +26,11 @@ api.logout = {
   method: 'GET',
   url: '/logout-server',
   async handler (req, res) {
-    const logout = () => {
-      req.session = null;
+    // Clearing the cookie session also drops passport's session data.
+    req.session = null;
 
-      const redirectUrl = req.query.redirectToLogin === 'true' ? '/login' : '/';
-      res.redirect(redirectUrl);
-    };
-
-    if (req.logout) {
-      req.logout(() => {
-        logout();
-      });
-    } else {
-      logout();
-    }
+    const redirectUrl = req.query.redirectToLogin === 'true' ? '/login' : '/';
+    res.redirect(redirectUrl);
   },
 };
 
