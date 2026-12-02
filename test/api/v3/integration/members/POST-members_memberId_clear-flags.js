@@ -13,7 +13,7 @@ describe('POST /members/:memberId/clear-flags', () => {
   beforeEach(async () => {
     reporter = await generateUser();
     admin = await generateUser({ permissions: { userSupport: true } });
-    moderator = await generateUser({ permissions: { moderator: true } });
+    moderator = await generateUser({ permissions: { userSupport: true } });
     await reporter.post(`/members/${admin._id}/flag`);
   });
 
