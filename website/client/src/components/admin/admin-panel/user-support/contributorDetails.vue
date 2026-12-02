@@ -165,8 +165,8 @@ const permissionList = [
   },
   {
     key: 'userSupport',
-    name: 'User Support',
-    description: 'Access this form, access purchase history',
+    name: 'User Support & Mdoeration',
+    description: 'Access admin panel and moderator actions',
   },
   {
     key: 'news',
