@@ -115,7 +115,7 @@
     "autoAllocation": "Alokasi Otomatis",
     "autoAllocationPop": "Letakkan poin kepada Atribut sesuai dengan kemauanmu, ketika kamu naik level.",
     "evenAllocation": "Distribusi rata Poin Status",
-    "evenAllocationPop": "Berikan jumlah Poin yang sama untuk setiap Atribut.",
+    "evenAllocationPop": "Berikan jumlah Poin yang sama untuk setiap Atribut",
     "classAllocation": "Distribusi Poin berdasarkan Pekerjaan",
     "classAllocationPop": "Berikan Poin lebih untuk Atribut yang penting untuk Pekerjaanmu.",
     "taskAllocation": "Distribusi Poin berdasarkan aktivitas tugas",
@@ -192,13 +192,13 @@
     "titleHairbase": "Gaya Rambut",
     "customizations": "Pengaturan",
     "nextReward": "Hadiah Login Berikutnya",
-    "perTaskText": "",
-    "strTaskText": "",
-    "autoAllocate": "",
+    "perTaskText": "Meningkatkan peluang jatuhnya item, batas jatuhnya item harian, bonus beruntun tugas, dan Emas yang diperoleh saat menyelesaikan tugas.",
+    "strTaskText": "Meningkatkan peluang serangan kritis dan kerusakan saat menyelesaikan tugas. Juga meningkatkan kerusakan yang ditimbulkan pada bos Quest.",
+    "autoAllocate": "Alokasi Otomatis",
     "pointsAvailable": "",
     "allocationMethod": "",
     "statAllocationInfo": "",
     "assignedStat": "",
-    "conTaskText": "",
-    "intTaskText": ""
+    "conTaskText": "Mengurangi kerusakan yang diterima akibat gagal menyelesaikan Daily Quest dan Kebiasaan negatif. Tidak mengurangi kerusakan dari bos Quest.",
+    "intTaskText": "Meningkatkan poin pengalaman yang diperoleh dari tugas. Juga meningkatkan batas Mana dan laju regenerasi Mana kamu."
 }

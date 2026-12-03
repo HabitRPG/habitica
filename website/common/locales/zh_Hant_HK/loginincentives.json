@@ -1,1 +1,24 @@
-{}
+{
+    "unlockedReward": "你已經獲得<%= reward %>",
+    "earnedRewardForDevotion": "你有持續咁付諸行動去令生活變好，所以已經獲得<%= reward %>。",
+    "nextRewardUnlocksIn": "距離你下份奬品所需嘅簽到次數仲有：<%= numberOfCheckinsLeft %>次",
+    "awesome": "正！",
+    "incentivesDescription": "講到養成習慣方面，持續性就係關鍵。每日簽到，你就會同獎品距離更近。",
+    "checkinEarned": "你嘅簽到總次數增加咗喇！",
+    "unlockedCheckInReward": "你解鎖咗1份簽到獎品！",
+    "checkinProgressTitle": "距離下次嘅進度",
+    "incentiveBackgroundsUnlockedWithCheckins": "更多標準背景將會俾你透過每日簽到嚟解鎖。",
+    "oneOfAllPetEggs": "標準寵物蛋每款各一",
+    "twoOfAllPetEggs": "標準寵物蛋每款各二",
+    "threeOfAllPetEggs": "標準寵物蛋每款各三隻",
+    "oneOfAllHatchingPotions": "標準孵化藥水每款各一",
+    "threeOfEachFood": "標準寵物糧每款各三份",
+    "fourOfEachFood": "標準寵物糧每款各四份",
+    "twoSaddles": "兩副鞍",
+    "threeSaddles": "三副鞍",
+    "incentiveAchievement": "極度忠誠成就",
+    "royallyLoyal": "極度忠誠",
+    "royallyLoyalText": "呢個玩家打咗超過500次卡，仲攞晒所有簽到獎品添！",
+    "checkInRewards": "簽到奬勵",
+    "backloggedCheckInRewards": "你獲得咗簽到獎品！去道具欄同裝備嗰度睇吓有咩新嘢啦。"
+}

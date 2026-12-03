@@ -253,7 +253,7 @@
     "dayFive": "Dag 5",
     "dayTen": "Dag 10",
     "twentyGems": "20 Edelstenen",
-    "summer2025FairyWrasseMageSet": "",
+    "summer2025FairyWrasseMageSet": "Cirrhilabrus (Magiër)",
     "fall2025MaskedGhostMageSet": "Gemaskerde Geest (Magiër)",
     "celebrateAnniversary": "Vier Habitica's 10de Verjaardag met cadeaus en exclusieve items hieronder!",
     "celebrateBirthday": "Vier Habitica's 10de Verjaardag met cadeaus en exclusieve items!",
@@ -264,7 +264,7 @@
     "fall2025KoboldHealerSet": "Kobold (Genezer)",
     "spring2026FrogWarriorSet": "Kikker (Krijger)",
     "spring2026BranchRogueSet": "Lentetak (Schurk)",
-    "spring2026SnowdropHealerSet": "",
+    "spring2026SnowdropHealerSet": "Sneeuwklokje (Genezer)",
     "spring2026MaypoleMageSet": "Meiboom (Magiër)",
     "anniversaryLimitations": "",
     "visitTheMarketButton": "Marktplaats Bezoeken",
@@ -297,5 +297,6 @@
     "summer2026TigerSharkMageSet": "Tijgerhaai (Magiër)",
     "fall2026MysticCandleHealerSet": "Mystieke Kaars (Genezer)",
     "fall2026GhostPumpkinWarriorSet": "Geest Pompoen (Krijger)",
-    "fall2026PoisonMushroomMageSet": "Giftige Paddenstoel (Magiër)"
+    "fall2026PoisonMushroomMageSet": "Giftige Paddenstoel (Magiër)",
+    "fall2026SkeletalRavenRogueSet": "Skeletraaf (Schurk)"
 }
