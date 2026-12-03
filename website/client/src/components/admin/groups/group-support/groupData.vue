@@ -1,27 +1,27 @@
 <template>
   <form>
     <form-row
-      v-model="editedGroup.name"
+      v-model="group.name"
       :label="$t('groupName')"
     />
     <form-row
-      v-model="editedGroup.summary"
+      v-model="group.summary"
       :label="$t('guildSummary')"
       input-type="textarea"
     />
     <form-row
-      v-model="editedGroup.description"
+      v-model="group.description"
       :label="$t('groupDescription')"
       input-type="textarea"
       rows="6"
     />
     <form-row
-      v-model="editedGroup.bannedWordsAllowed"
+      v-model="group.bannedWordsAllowed"
       :label="$t('bannedWordsAllowed')"
       input-type="checkbox"
     />
     <form-row
-      v-model="editedGroup.leaderOnly.challenges"
+      v-model="group.leaderOnly.challenges"
       :label="$t('leaderOnlyChallenges')"
       input-type="checkbox"
     />
@@ -40,11 +40,6 @@ export default {
       type: Object,
       required: true,
     },
-  },
-  data () {
-    return {
-      editedGroup: { ...this.group },
-    };
   },
 };
 </script>

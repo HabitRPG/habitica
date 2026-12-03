@@ -32,11 +32,6 @@
 
 <script>
 export default {
-  props: {
-    disabledTexts: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['disabledTexts'],
 };
 </script>

@@ -132,12 +132,7 @@ export default {
   components: {
     Avatar,
   },
-  props: {
-    data: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['data'],
   data () {
     return {
       loginIncentives: content.loginIncentives,

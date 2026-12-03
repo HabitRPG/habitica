@@ -42,12 +42,7 @@ import notifications from '@/mixins/notifications';
 
 export default {
   mixins: [notifications],
-  props: {
-    challengeId: {
-      type: String,
-      required: true,
-    },
-  },
+  props: ['challengeId'],
   computed: {
     ...mapState({ user: 'user.data' }),
   },

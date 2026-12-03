@@ -38,22 +38,10 @@
 <script>
 export default {
   props: {
-    checked: {
-      type: Boolean,
-      required: true,
-    },
-    disabled: {
-      type: Boolean,
-      default: false,
-    },
-    id: {
-      type: String,
-      required: true,
-    },
-    text: {
-      type: String,
-      default: null,
-    },
+    checked: Boolean,
+    disabled: Boolean,
+    id: String,
+    text: String,
   },
   data () {
     return {

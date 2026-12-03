@@ -23,16 +23,7 @@ export default {
   components: {
     BaseNotification,
   },
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-    canRemove: {
-      type: Boolean,
-      default: false,
-    },
-  },
+  props: ['notification', 'canRemove'],
   methods: {
     action () {
       this.$router.push(PAGES.PRIVATE_MESSAGES);

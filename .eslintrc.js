@@ -11,15 +11,9 @@ module.exports = {
   },
   overrides: [
     {
-      files: ['migrations/**', 'gulp/**'],
+      files: ['migrations/**', 'gulp/**'], // Or *.test.js
       rules: {
         'require-await': 'off',
-      },
-    },
-    {
-      files: ['test/**', 'migrations/**', 'gulp/**'],
-      rules: {
-        'no-console': 'off',
       },
     },
   ],

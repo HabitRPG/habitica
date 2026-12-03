@@ -58,10 +58,7 @@
         {{ $t('subUpdateCard') }}
       </div>
       <div v-if="!group.purchased.plan.dateTerminated">
-        <div
-          v-once
-          class="small gray-50 mb-3"
-        >
+        <div class="small gray-50 mb-3" v-once>
           {{ $t('groupPlanBillingFYIShort') }}
         </div>
         <div
@@ -83,12 +80,7 @@ import { CONSTANTS, getLocalSetting, removeLocalSetting } from '@/libs/userlocal
 
 export default {
   mixins: [paymentsMixin],
-  props: {
-    groupId: {
-      type: String,
-      required: true,
-    },
-  },
+  props: ['groupId'],
   data () {
     return {
       group: {},

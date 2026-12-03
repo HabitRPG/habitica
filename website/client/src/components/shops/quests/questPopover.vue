@@ -53,12 +53,7 @@ export default {
   components: {
     QuestInfo,
   },
-  props: {
-    item: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['item'],
   computed: {
     ...mapState({
       user: 'user.data',

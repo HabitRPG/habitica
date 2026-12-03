@@ -398,10 +398,7 @@
                 :placeholder="$t('imageUrl')"
               >
             </div>
-            <div
-              class="form-group"
-              style="position: relative;"
-            >
+            <div class="form-group" style="position: relative;">
               <label>{{ $t('about') }}</label>
               <textarea
                 ref="blurbTextarea"
@@ -1035,16 +1032,7 @@ export default {
     emojiAutoComplete,
   },
   mixins: [externalLinks, userCustomStateMixin('userLoggedIn'), autoCompleteHelperMixin],
-  props: {
-    userId: {
-      type: String,
-      required: true,
-    },
-    startingPage: {
-      type: String,
-      required: true,
-    },
-  },
+  props: ['userId', 'startingPage'],
   data () {
     return {
       icons: Object.freeze({

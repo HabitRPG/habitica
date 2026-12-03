@@ -1,10 +1,10 @@
 <template>
   <form
     @submit.prevent="saveHero({ hero: {
-      _id: editedHero._id,
-      contributor: editedHero.contributor,
-      secret: editedHero.secret,
-      permissions: editedHero.permissions,
+      _id: hero._id,
+      contributor: hero.contributor,
+      secret: hero.secret,
+      permissions: hero.permissions,
     }, msg: 'Contributor details', clearData: true })"
   >
     <div class="card mt-2">
@@ -39,9 +39,9 @@
             <div class="custom-control custom-checkbox">
               <input
                 :id="permission.key"
-                v-model="editedHero.permissions[permission.key]"
+                v-model="hero.permissions[permission.key]"
                 :disabled="!hasPermission(user, permission.key)
-                  || (editedHero.permissions.fullAccess && permission.key !== 'fullAccess')"
+                  || (hero.permissions.fullAccess && permission.key !== 'fullAccess')"
                 class="custom-control-input"
                 type="checkbox"
               >
@@ -59,7 +59,7 @@
           <label class="col-sm-3 col-form-label">Title</label>
           <div class="col-sm-9">
             <input
-              v-model="editedHero.contributor.text"
+              v-model="hero.contributor.text"
               class="form-control textField"
               type="text"
             >
@@ -78,7 +78,7 @@
           <label class="col-sm-3 col-form-label">Tier</label>
           <div class="col-sm-9">
             <input
-              v-model="editedHero.contributor.level"
+              v-model="hero.contributor.level"
               class="form-control levelField"
               type="number"
             >
@@ -92,14 +92,14 @@
           <label class="col-sm-3 col-form-label">Contributions</label>
           <div class="col-sm-9">
             <textarea
-              v-model="editedHero.contributor.contributions"
+              v-model="hero.contributor.contributions"
               class="form-control"
               cols="5"
               rows="5"
             >
               </textarea>
             <div
-              v-markdown="editedHero.contributor.contributions"
+              v-markdown="hero.contributor.contributions"
               class="markdownPreview"
             ></div>
           </div>
@@ -108,13 +108,13 @@
           <label class="col-sm-3 col-form-label">Moderation Notes</label>
           <div class="col-sm-9">
             <textarea
-              v-model="editedHero.secret.text"
+              v-model="hero.secret.text"
               class="form-control"
               cols="5"
               rows="3"
             ></textarea>
             <div
-              v-markdown="editedHero.secret.text"
+              v-markdown="hero.secret.text"
               class="markdownPreview"
             ></div>
           </div>
@@ -196,7 +196,7 @@ const permissionList = [
 ];
 
 function resetData (self) {
-  self.expand = self.editedHero.contributor.level;
+  self.expand = self.hero.contributor.level;
 }
 
 export default {
@@ -207,9 +207,16 @@ export default {
     userStateMixin,
     saveHero,
   ],
+  computed: {
+    ...mapState({ user: 'user.data' }),
+  },
   props: {
     resetCounter: {
       type: Number,
+      required: true,
+    },
+    hero: {
+      type: Object,
       required: true,
     },
     hasUnsavedChanges: {
@@ -222,9 +229,6 @@ export default {
       expand: false,
       permissionList,
     };
-  },
-  computed: {
-    ...mapState({ user: 'user.data' }),
   },
   watch: {
     resetCounter () {

@@ -324,12 +324,7 @@ export default {
     markdown: markdownDirective,
   },
   mixins: [userStateMixin, autoCompleteHelperMixin],
-  props: {
-    groupId: {
-      type: String,
-      default: null,
-    },
-  },
+  props: ['groupId'],
   data () {
     const categoryOptions = CategoryOptions;
     const hashedCategories = {};

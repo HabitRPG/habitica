@@ -255,20 +255,20 @@
             </thead>
             <tbody>
               <tr
-                v-for="heroItem in heroes"
-                :key="heroItem._id"
+                v-for="hero in heroes"
+                :key="hero._id"
               >
                 <td>
                   <div
-                    v-if="hasPermission(heroItem, 'userSupport')"
+                    v-if="hasPermission(hero, 'userSupport')"
                     class="width-content"
                   >
                     <user-link
-                      :id="heroItem._id"
-                      :user="heroItem"
+                      :id="hero._id"
+                      :user="hero"
                     />
                     <b-popover
-                      :target="heroItem._id"
+                      :target="hero._id"
                       triggers="hover focus"
                       placement="right"
                       :prevent-overflow="false"
@@ -277,25 +277,25 @@
                   </div>
                   <user-link
                     v-else
-                    :user="heroItem"
+                    :user="hero"
                   />
                   <span v-if="hasPermission(user, 'userSupport')">
                     <br>
-                    {{ heroItem._id }}
+                    {{ hero._id }}
                     <br>
                     <router-link
                       :to="{ name: 'adminPanelUser',
-                             params: { userIdentifier: heroItem._id } }"
+                             params: { userIdentifier: hero._id } }"
                     >
                       {{ $t("adminPanel") }}
                     </router-link>
                   </span>
                 </td>
-                <td>{{ heroItem.contributor.level }}</td>
-                <td>{{ heroItem.contributor.text }}</td>
+                <td>{{ hero.contributor.level }}</td>
+                <td>{{ hero.contributor.text }}</td>
                 <td>
                   <div
-                    v-markdown="heroItem.contributor.contributions"
+                    v-markdown="hero.contributor.contributions"
                     target="_blank"
                     rel="noopener noreferrer"
                   ></div>

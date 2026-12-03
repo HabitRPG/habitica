@@ -92,12 +92,9 @@ export default {
     userStateMixin,
     avatarEditorUtilities,
   ],
-  props: {
-    editing: {
-      type: Boolean,
-      required: true,
-    },
-  },
+  props: [
+    'editing',
+  ],
   data () {
     return {
       customizeLinks: {

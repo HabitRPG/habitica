@@ -33,16 +33,7 @@ export default {
     BaseNotification,
   },
   mixins: [scoreTask, sync],
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-    canRemove: {
-      type: Boolean,
-      default: false,
-    },
-  },
+  props: ['notification', 'canRemove'],
   methods: {
     async action () {
       const { task, direction } = this.notification.data;

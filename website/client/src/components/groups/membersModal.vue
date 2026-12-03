@@ -394,12 +394,7 @@ export default {
     loadingGryphon,
   },
   mixins: [userStateMixin],
-  props: {
-    hideBadge: {
-      type: Boolean,
-      required: false,
-    },
-  },
+  props: ['hideBadge'],
   data () {
     return {
       sortOption: {

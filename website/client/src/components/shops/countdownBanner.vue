@@ -47,8 +47,7 @@ import clockWhite from '@/assets/svg/clock-white.svg?raw';
 export default {
   props: {
     endDate: {
-      type: Object,
-      required: true,
+      type: Object, // moment
     },
   },
   data () {

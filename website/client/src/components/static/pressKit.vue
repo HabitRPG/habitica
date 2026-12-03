@@ -26,12 +26,12 @@
       </div>
       <div v-else>
         <div
-          v-for="(subImages, secondaryCategory) in images"
+          v-for="(images, secondaryCategory) in images"
           :key="secondaryCategory"
         >
           <h3>{{ $t(`pk${secondaryCategory}`) }}</h3>
           <div
-            v-for="img in subImages"
+            v-for="img in images"
             :key="img"
           >
             <img

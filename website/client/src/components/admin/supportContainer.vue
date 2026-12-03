@@ -23,7 +23,7 @@
     >
       <button
         class="btn btn-primary mt-1"
-        @click="save"
+        @click="onSave"
       >
         {{ $t('save') }}
       </button>
@@ -37,23 +37,17 @@ export default {
   props: {
     title: {
       type: String,
-      required: true,
+      required: false,
     },
     onSave: {
       type: Function,
-      default: null,
+      required: false,
     },
   },
   data () {
     return {
       expand: false,
     };
-  },
-  methods: {
-    save () {
-      this.expand = !this.expand;
-      if (this.onSave) this.onSave();
-    },
   },
 };
 </script>

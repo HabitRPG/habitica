@@ -238,16 +238,7 @@ export default {
     CloseIcon,
     Sprite,
   },
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-    visibleAmount: {
-      type: Number,
-      required: true,
-    },
-  },
+  props: ['notification', 'visibleAmount'],
   data () {
     return {
       icons: Object.freeze({

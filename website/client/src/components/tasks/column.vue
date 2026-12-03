@@ -389,10 +389,7 @@ export default {
   // allows for better control of props values
   // allows for better control of where this component is called
   props: {
-    type: {
-      type: String,
-      required: true,
-    },
+    type: {},
     isUser: {
       type: Boolean,
       default: false,
@@ -401,26 +398,11 @@ export default {
       type: Boolean,
       default: false,
     },
-    searchText: {
-      type: String,
-      default: '',
-    },
-    selectedTags: {
-      type: Array,
-      default: null,
-    },
-    taskListOverride: {
-      type: Array,
-      default: null,
-    },
-    group: {
-      type: Object,
-      default: null,
-    },
-    challenge: {
-      type: Object,
-      default: null,
-    },
+    searchText: {},
+    selectedTags: {},
+    taskListOverride: {},
+    group: {},
+    challenge: {},
   }, // @TODO: maybe we should store the group on state?
   data () {
     const icons = Object.freeze({

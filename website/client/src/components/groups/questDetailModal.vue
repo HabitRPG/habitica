@@ -356,12 +356,7 @@ export default {
     Item,
   },
   mixins: [questActionsMixin],
-  props: {
-    group: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['group'],
   data () {
     return {
       loading: false,

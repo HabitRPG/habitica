@@ -170,28 +170,28 @@
             >
               <span
                 slot="popoverContent"
-                slot-scope="popoverCtx"
+                slot-scope="ctx"
               >
                 <div class="questPopover">
-                  <h4 class="popover-content-title">{{ popoverCtx.item.text }}</h4>
-                  <questInfo :quest="popoverCtx.item" />
+                  <h4 class="popover-content-title">{{ ctx.item.text }}</h4>
+                  <questInfo :quest="ctx.item" />
                 </div>
               </span>
               <template
                 slot="itemBadge"
-                slot-scope="badgeCtx"
+                slot-scope="ctx"
               >
                 <span
                   class="badge-top"
-                  @click.prevent.stop="togglePinned(badgeCtx.item)"
+                  @click.prevent.stop="togglePinned(ctx.item)"
                 >
                   <pin-badge
-                    :pinned="badgeCtx.item.pinned"
+                    :pinned="ctx.item.pinned"
                   />
                 </span>
                 <countBadge
-                  :show="userItems.quests[badgeCtx.item.key] > 0"
-                  :count="userItems.quests[badgeCtx.item.key] || 0"
+                  :show="userItems.quests[ctx.item.key] > 0"
+                  :count="userItems.quests[ctx.item.key] || 0"
                 />
               </template>
             </shopItem>

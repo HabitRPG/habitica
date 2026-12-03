@@ -481,12 +481,7 @@ export default {
     await this.loadChallenge();
     next();
   },
-  props: {
-    challengeId: {
-      type: String,
-      required: true,
-    },
-  },
+  props: ['challengeId'],
   data () {
     return {
       searchId: '',

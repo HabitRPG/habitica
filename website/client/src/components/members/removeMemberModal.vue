@@ -51,16 +51,7 @@
 
 <script>
 export default {
-  props: {
-    memberToRemove: {
-      type: Object,
-      required: true,
-    },
-    groupId: {
-      type: String,
-      required: true,
-    },
-  },
+  props: ['memberToRemove', 'groupId'],
   data () {
     return {
       removeMessage: '',

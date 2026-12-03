@@ -135,12 +135,7 @@ export default {
     CloseIcon,
     MemberDetailsNew,
   },
-  props: {
-    group: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['group'],
   computed: {
     ...mapGetters({
       partyMembers: 'party:members',

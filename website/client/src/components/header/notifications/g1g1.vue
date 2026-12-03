@@ -129,16 +129,7 @@
 import closeIcon from '@/assets/svg/close-white.svg?raw';
 
 export default {
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-    eventKey: {
-      type: String,
-      required: true,
-    },
-  },
+  props: ['notification', 'eventKey'],
   data () {
     return {
       icons: Object.freeze({

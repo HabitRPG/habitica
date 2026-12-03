@@ -123,12 +123,7 @@ export default {
     Sprite,
   },
   mixins: [petMixin],
-  props: {
-    hatchablePet: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['hatchablePet'],
   data () {
     return {
       icons: Object.freeze({

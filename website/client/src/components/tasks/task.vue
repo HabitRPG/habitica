@@ -12,8 +12,8 @@
         'link-exempt': !isChallengeTask && !isGroupTask,
       }, `type_${task.type}`
       ]"
-      tabindex="0"
       @click="castEnd($event, task)"
+      tabindex="0"
       @keypress.enter="$emit('editTask', task)"
     >
       <div
@@ -937,26 +937,11 @@ export default {
   mixins: [scoreTask, sync],
   // @TODO: maybe we should store the group on state?
   props: {
-    task: {
-      type: Object,
-      required: true,
-    },
-    isUser: {
-      type: Boolean,
-      required: true,
-    },
-    group: {
-      type: Object,
-      default: null,
-    },
-    challenge: {
-      type: Object,
-      default: null,
-    },
-    dueDate: {
-      type: Object, // moment
-      default: null,
-    },
+    task: {},
+    isUser: {},
+    group: {},
+    challenge: {},
+    dueDate: {},
     isYesterdaily: {
       type: Boolean,
       default: false,

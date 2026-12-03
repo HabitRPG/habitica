@@ -49,16 +49,7 @@ export default {
     BaseNotification,
     questInfo,
   },
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-    canRemove: {
-      type: Boolean,
-      default: false,
-    },
-  },
+  props: ['notification', 'canRemove'],
   computed: {
     ...mapState({ user: 'user.data' }),
     questData () {

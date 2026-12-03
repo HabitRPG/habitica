@@ -47,7 +47,7 @@ export function mountMasterProgress (mounts = {}) {
   return count;
 }
 
-export function remainingGearInSet (set, userGear = {}) {
+export function remainingGearInSet (userGear = {}, set) {
   const gear = filter(content.gear.flat, item => {
     if (item.klass !== set) {
       return false;
@@ -63,7 +63,7 @@ export function remainingGearInSet (set, userGear = {}) {
   return count;
 }
 
-export function questsOfCategory (category, userQuests = {}) {
+export function questsOfCategory (userQuests = {}, category) {
   const quests = filter(content.quests, quest => {
     const categoryMatches = quest.category === category;
     const hasQuest = userQuests[quest.key];

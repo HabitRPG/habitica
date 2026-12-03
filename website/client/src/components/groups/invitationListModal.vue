@@ -251,12 +251,7 @@ export default {
     ClassBadge,
     CloseIcon,
   },
-  props: {
-    group: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['group'],
   data () {
     return {
       icons: Object.freeze({

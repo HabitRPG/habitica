@@ -11,8 +11,8 @@
           <strong v-once>{{ $t('name') }} *</strong>
         </label>
         <input
-          v-model="workingGroup.name"
           class="form-control"
+          v-model="workingGroup.name"
           type="text"
           :placeholder="isParty ? $t('newPartyPlaceholder') : $t('newGuildPlaceholder')"
         >

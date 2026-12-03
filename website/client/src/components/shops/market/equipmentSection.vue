@@ -56,14 +56,14 @@
         >
           <template
             slot="itemBadge"
-            slot-scope="badgeCtx"
+            slot-scope="ctx"
           >
             <span
               class="badge-top"
-              @click.prevent.stop="togglePinned(badgeCtx.item)"
+              @click.prevent.stop="togglePinned(ctx.item)"
             >
               <pin-badge
-                :pinned="badgeCtx.item.pinned"
+                :pinned="ctx.item.pinned"
               />
             </span>
           </template>
@@ -72,16 +72,6 @@
     </itemRows>
   </layout-section>
 </template>
-
-<style lang="scss" scoped>
-  .badge-pin:not(.pinned) {
-      display: none;
-    }
-
-  .item:hover .badge-pin {
-    display: block;
-  }
-</style>
 
 <script>
 import _filter from 'lodash/filter';
@@ -126,20 +116,7 @@ export default {
     ShopItem,
   },
   mixins: [pinUtils],
-  props: {
-    hideLocked: {
-      type: Boolean,
-      required: true,
-    },
-    hidePinned: {
-      type: Boolean,
-      required: true,
-    },
-    searchBy: {
-      type: String,
-      required: true,
-    },
-  },
+  props: ['hideLocked', 'hidePinned', 'searchBy'],
   data () {
     return {
       sortGearBy: sortGearTypes,
@@ -161,7 +138,7 @@ export default {
       userStats: 'user.data.stats',
     }),
     armoireCount () {
-      return remainingGearInSet('armoire', this.userItems.gear.owned);
+      return remainingGearInSet(this.userItems.gear.owned, 'armoire');
     },
     noItemsLabel () {
       if (this.armoireCount > 0) {
@@ -227,3 +204,13 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+  .badge-pin:not(.pinned) {
+      display: none;
+    }
+
+  .item:hover .badge-pin {
+    display: block;
+  }
+</style>

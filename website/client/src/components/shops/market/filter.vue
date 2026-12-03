@@ -51,20 +51,7 @@ export default {
     Checkbox,
     toggleSwitch,
   },
-  props: {
-    hideLocked: {
-      type: Boolean,
-      required: true,
-    },
-    hidePinned: {
-      type: Boolean,
-      required: true,
-    },
-    viewOptions: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['hidePinned', 'hideLocked', 'viewOptions'],
   data () {
     return {
       lockedChecked: this.hideLocked,
@@ -73,3 +60,7 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+
+</style>

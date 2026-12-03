@@ -189,19 +189,19 @@
             >
               <template
                 slot="itemBadge"
-                slot-scope="badgeContext"
+                slot-scope="context"
               >
                 <equip-badge
-                  :equipped="activeItems[badgeContext.item.type] === badgeContext.item.key"
+                  :equipped="activeItems[context.item.type] === context.item.key"
                   :show="!costumeMode || user.preferences.costume"
-                  @click="equipItem(badgeContext.item)"
+                  @click="equipItem(context.item)"
                 />
               </template>
               <template
                 slot="popoverContent"
-                slot-scope="popoverContext"
+                slot-scope="context"
               >
-                <equipmentAttributesPopover :item="popoverContext.item" />
+                <equipmentAttributesPopover :item="context.item" />
               </template>
             </item>
           </template>

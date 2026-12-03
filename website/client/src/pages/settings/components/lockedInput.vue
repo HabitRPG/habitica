@@ -34,6 +34,25 @@
   </div>
 </template>
 
+<script>
+
+import CopyToClipboard from '@/mixins/copyToClipboard';
+import svgLockSmall from '@/assets/svg/lock-small.svg?raw';
+
+export default {
+  name: 'LockedInput',
+  mixins: [CopyToClipboard],
+  props: ['label', 'value', 'notificationText'],
+  data () {
+    return {
+      icons: Object.freeze({
+        lock: svgLockSmall,
+      }),
+    };
+  },
+};
+</script>
+
 <style lang="scss" scoped>
 @import '@/assets/scss/colors.scss';
 
@@ -79,35 +98,3 @@
   background-color: $gray-600;
 }
 </style>
-
-<script>
-
-import CopyToClipboard from '@/mixins/copyToClipboard';
-import svgLockSmall from '@/assets/svg/lock-small.svg?raw';
-
-export default {
-  name: 'LockedInput',
-  mixins: [CopyToClipboard],
-  props: {
-    label: {
-      type: String,
-      required: true,
-    },
-    value: {
-      type: String,
-      required: true,
-    },
-    notificationText: {
-      type: String,
-      required: true,
-    },
-  },
-  data () {
-    return {
-      icons: Object.freeze({
-        lock: svgLockSmall,
-      }),
-    };
-  },
-};
-</script>

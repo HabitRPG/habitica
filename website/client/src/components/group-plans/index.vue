@@ -44,12 +44,7 @@ export default {
     SecondaryMenu,
     groupFormModal,
   },
-  props: {
-    groupId: {
-      type: String,
-      required: true,
-    },
-  },
+  props: ['groupId'],
   computed: {
     ...mapState({
       user: 'user.data',

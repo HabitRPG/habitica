@@ -13,6 +13,14 @@
   </div>
 </template>
 
+<script>
+export default {
+  props: {
+    title: String,
+  },
+};
+</script>
+
 <style scoped lang="scss">
 .clearfix {
   max-width: 920px;
@@ -27,14 +35,3 @@
   }
 }
 </style>
-
-<script>
-export default {
-  props: {
-    title: {
-      type: String,
-      required: true,
-    },
-  },
-};
-</script>

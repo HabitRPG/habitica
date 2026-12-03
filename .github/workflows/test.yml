@@ -18,7 +18,6 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x]
-        lint: [server, client]
     steps:
     - uses: actions/checkout@v4
       with:
@@ -35,7 +34,7 @@ jobs:
       env:
         CI: true
         NODE_ENV: test
-    - run: npm run lint:${{ matrix.lint }}:no-fix
+    - run: npm run lint-no-fix
 
   sanity:
     runs-on: ubuntu-latest

@@ -60,19 +60,13 @@ export default {
   props: {
     items: {
       type: Array,
-      required: true,
     },
     disabled: {
       type: Boolean,
-      default: false,
     },
-    value: {
-      type: [String, Number, Object],
-      required: true,
-    },
+    value: [String, Number, Object],
     right: {
       type: Boolean,
-      default: false,
     },
     inlineDropdown: {
       type: Boolean,
@@ -80,7 +74,6 @@ export default {
     },
     placeholder: {
       type: String,
-      default: null,
     },
   },
   data () {

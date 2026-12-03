@@ -68,16 +68,7 @@ export default {
   components: {
     BaseNotification,
   },
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-    canRemove: {
-      type: Boolean,
-      default: false,
-    },
-  },
+  props: ['notification', 'canRemove'],
   methods: {
     action () {
       this.$router.push(`/profile/${this.$store.state.user.data._id}#achievements`);

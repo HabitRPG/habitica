@@ -1,8 +1,5 @@
 <template>
-  <div
-    v-if="allowedToChangeClass"
-    class="d-content"
-  >
+  <div class="d-content" v-if="allowedToChangeClass">
     <tr
       v-if="!mixinData.inlineSettingMixin.modalVisible"
     >

@@ -2,7 +2,7 @@
   <div style="display: contents">
     <td>
       <select
-        v-model="editedBlocker.type"
+        v-model="blocker.type"
         class="form-control"
         @change="onTypeChanged"
       >
@@ -19,7 +19,7 @@
     </td>
     <td>
       <select
-        v-model="editedBlocker.area"
+        v-model="blocker.area"
         class="form-control"
       >
         <option value="full">
@@ -29,7 +29,7 @@
     </td>
     <td>
       <input
-        v-model="editedBlocker.value"
+        v-model="blocker.value"
         class="form-control"
         autocorrect="off"
         autocapitalize="off"
@@ -39,7 +39,7 @@
     </td>
     <td>
       <input
-        v-model="editedBlocker.reason"
+        v-model="blocker.reason"
         class="form-control"
       >
     </td>
@@ -51,7 +51,7 @@
         class="btn btn-primary mr-2"
         :disabled="!isValid"
         :class="{ disabled: !isValid }"
-        @click="$emit('save', editedBlocker)"
+        @click="$emit('save', blocker)"
       >
         <span>Save</span>
       </button>
@@ -97,39 +97,36 @@ export default {
   data () {
     return {
       isValid: false,
-      editedBlocker: {},
     };
   },
   mounted () {
-    this.editedBlocker = { ...this.blocker };
     this.validateValue();
   },
   methods: {
     onTypeChanged () {
-      if (this.editedBlocker.type === 'email') {
-        this.editedBlocker.area = 'full';
+      if (this.blocker.type === 'email') {
+        this.blocker.area = 'full';
       }
       this.validateValue();
     },
     validateValue () {
-      if (this.editedBlocker.type === 'ipaddress') {
+      if (this.blocker.type === 'ipaddress') {
         this.validateValueAsIpAddress();
-      } else if (this.editedBlocker.type === 'client') {
+      } else if (this.blocker.type === 'client') {
         this.validateValueAsClient();
-      } else if (this.editedBlocker.type === 'email') {
+      } else if (this.blocker.type === 'email') {
         this.validateValueAsEmail();
       }
     },
     validateValueAsEmail () {
       const emailRegex = /^([a-zA-Z0-9._%+-]*)@(?:[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})?$/;
-      this.isValid = emailRegex.test(this.editedBlocker.value)
-        && this.editedBlocker.value.length > 3;
+      this.isValid = emailRegex.test(this.blocker.value) && this.blocker.value.length > 3;
     },
     validateValueAsIpAddress () {
-      this.isValid = isIP(this.editedBlocker.value);
+      this.isValid = isIP(this.blocker.value);
     },
     validateValueAsClient () {
-      this.isValid = this.editedBlocker.value.length > 0;
+      this.isValid = this.blocker.value.length > 0;
     },
   },
 };

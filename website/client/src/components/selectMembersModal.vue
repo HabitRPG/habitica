@@ -43,11 +43,11 @@
               right="right"
             >
               <b-dropdown-item
-                v-for="option in sortOptions"
-                :key="option.value"
-                @click="sort(option.value)"
+                v-for="sortOption in sortOptions"
+                :key="sortOption.value"
+                @click="sort(sortOption.value)"
               >
-                {{ option.text }}
+                {{ sortOption.text }}
               </b-dropdown-item>
             </b-dropdown>
           </div>
@@ -170,16 +170,7 @@ export default {
   components: {
     MemberDetails,
   },
-  props: {
-    hideBadge: {
-      type: Boolean,
-      default: true,
-    },
-    item: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['hideBadge', 'item'],
   data () {
     return {
       sortOption: '',

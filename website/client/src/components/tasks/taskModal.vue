@@ -82,7 +82,7 @@
         </div>
         <input
           ref="inputToFocus"
-          v-model="editedTask.text"
+          v-model="task.text"
           class="form-control input-title"
           :class="cssClass('input')"
           type="text"
@@ -106,8 +106,7 @@
         offset="-128"
       >
         <div
-          v-html="$t('avoidSPIDetails', spiLinkData)"
-        >
+          v-html="$t('avoidSPIDetails', spiLinkData)">
         </div>
       </b-popover>
       <div
@@ -131,7 +130,7 @@
         </div>
         <textarea
           ref="notesTextarea"
-          v-model="editedTask.notes"
+          v-model="task.notes"
           class="form-control input-notes"
           :class="cssClass('input')"
           :placeholder="$t('addNotes')"
@@ -178,7 +177,7 @@
                 ></div>
               </div>
               <input
-                v-model="editedTask.value"
+                v-model="taskValue"
                 class="form-control"
                 type="number"
                 required="required"
@@ -195,35 +194,35 @@
           class="option mt-3"
         >
           <checklist
-            :items.sync="editedTask.checklist"
+            :items.sync="task.checklist"
           />
         </div>
         <div
-          v-if="editedTask.type === 'habit'"
+          v-if="task.type === 'habit'"
           class="d-flex justify-content-center mt-3"
         >
           <button
             type="button"
             class="habit-option-container no-transition
             d-flex flex-column justify-content-center align-items-center"
-            :class="!editedTask.up ? cssClass('habit-control-disabled') : ''"
+            :class="!task.up ? cssClass('habit-control-disabled') : ''"
             :disabled="challengeAccessRequired"
             @click="toggleUpDirection()"
           >
             <div
               class="habit-option-button no-transition
               d-flex justify-content-center align-items-center mb-2"
-              :class="editedTask.up ? cssClass('bg') : ''"
+              :class="task.up ? cssClass('bg') : ''"
             >
               <div
                 class="habit-option-icon svg-icon no-transition"
-                :class="editedTask.up ? '' : 'icon-disabled'"
+                :class="task.up ? '' : 'icon-disabled'"
                 v-html="icons.positive"
               ></div>
             </div>
             <div
               class="habit-option-label no-transition"
-              :class="editedTask.up ? cssClass('icon') : 'label-disabled'"
+              :class="task.up ? cssClass('icon') : 'label-disabled'"
             >
               {{ $t('positive') }}
             </div>
@@ -232,31 +231,31 @@
             type="button"
             class="habit-option-container no-transition
             d-flex flex-column justify-content-center align-items-center"
-            :class="!editedTask.down ? cssClass('habit-control-disabled') : ''"
+            :class="!task.down ? cssClass('habit-control-disabled') : ''"
             :disabled="challengeAccessRequired"
             @click="toggleDownDirection()"
           >
             <div
               class="habit-option-button no-transition
               d-flex justify-content-center align-items-center mb-2"
-              :class="editedTask.down ? cssClass('bg') : ''"
+              :class="task.down ? cssClass('bg') : ''"
             >
               <div
                 class="habit-option-icon no-transition svg-icon negative mx-auto"
-                :class="editedTask.down ? '' : 'icon-disabled'"
+                :class="task.down ? '' : 'icon-disabled'"
                 v-html="icons.negative"
               ></div>
             </div>
             <div
               class="habit-option-label no-transition"
-              :class="editedTask.down ? cssClass('icon') : 'label-disabled'"
+              :class="task.down ? cssClass('icon') : 'label-disabled'"
             >
               {{ $t('negative') }}
             </div>
           </button>
         </div>
         <template
-          v-if="editedTask.type !== 'reward'"
+          v-if="task.type !== 'reward'"
         >
           <div class="d-flex mt-3 align-items-center">
             <lockable-label
@@ -269,13 +268,13 @@
             />
           </div>
           <select-difficulty
-            :value="editedTask.priority"
+            :value="task.priority"
             :disabled="challengeAccessRequired"
             @select="setDifficulty($event)"
           />
         </template>
         <div
-          v-if="editedTask.type === 'todo' && (!challengeAccessRequired || editedTask.date)"
+          v-if="task.type === 'todo' && (!challengeAccessRequired || task.date)"
           class="option mt-3"
         >
           <div class="form-group">
@@ -284,7 +283,7 @@
               :text="$t('dueDate')"
             />
             <datepicker
-              :date.sync="editedTask.date"
+              :date.sync="task.date"
               :disabled="challengeAccessRequired"
               :highlighted="calendarHighlights"
               :clear-button="true"
@@ -292,7 +291,7 @@
           </div>
         </div>
         <div
-          v-if="editedTask.type === 'daily'"
+          v-if="task.type === 'daily'"
           class="option mt-3"
         >
           <div class="form-group">
@@ -301,14 +300,14 @@
               :text="$t('startDate')"
             />
             <datepicker
-              :date.sync="editedTask.startDate"
+              :date.sync="task.startDate"
               :disabled="challengeAccessRequired"
               :highlighted="calendarHighlights"
             />
           </div>
         </div>
         <div
-          v-if="editedTask.type === 'daily'"
+          v-if="task.type === 'daily'"
           class="option mt-3"
         >
           <div class="form-group">
@@ -319,13 +318,13 @@
             <select-translated-array
               :disabled="challengeAccessRequired"
               :items="['daily', 'weekly', 'monthly', 'yearly']"
-              :value="editedTask.frequency"
-              @select="editedTask.frequency = $event"
+              :value="task.frequency"
+              @select="task.frequency = $event"
             />
           </div>
         </div>
         <div
-          v-if="editedTask.type === 'daily'"
+          v-if="task.type === 'daily'"
           class="option mt-3"
         >
           <div class="form-group">
@@ -339,7 +338,7 @@
             >
               <div class="input-group">
                 <input
-                  v-model="editedTask.everyX"
+                  v-model="task.everyX"
                   class="form-control"
                   type="number"
                   min="0"
@@ -347,7 +346,7 @@
                   step="1"
                   required="required"
                   :disabled="challengeAccessRequired"
-                  @blur="validateValue('editedTask.everyX')"
+                  @blur="validateValue('task.everyX')"
                 >
               </div>
               <div class="input-group-spaced input-group-text">
@@ -357,7 +356,7 @@
           </div>
         </div>
         <div
-          v-if="editedTask.type === 'daily' && editedTask.frequency === 'weekly'"
+          v-if="task.type === 'daily' && task.frequency === 'weekly'"
           class="option mt-3"
         >
           <div class="form-group">
@@ -370,7 +369,7 @@
                 v-for="(day, dayNumber) in ['su','m','t','w','th','f','s']"
                 :key="dayNumber"
                 :tab-index="dayNumber"
-                :checked.sync="editedTask.repeat[day]"
+                :checked.sync="task.repeat[day]"
                 :disabled="challengeAccessRequired"
                 :text="weekdaysMin(dayNumber)"
               />
@@ -378,7 +377,7 @@
           </div>
         </div>
         <div
-          v-if="editedTask.type === 'daily' && editedTask.frequency === 'monthly'"
+          v-if="task.type === 'daily' && task.frequency === 'monthly'"
           class="option mt-3"
         >
           <label
@@ -417,13 +416,13 @@
           </div>
         </div>
         <p
-          v-if="editedTask.type === 'daily' && schedulingSummary"
+          v-if="task.type === 'daily' && schedulingSummary"
           class="scheduling-summary mt-2 mb-0"
         >
           {{ schedulingSummary }}
         </p>
         <div
-          v-if="editedTask.type === 'daily' && schedulingWarning"
+          v-if="task.type === 'daily' && schedulingWarning"
           class="scheduling-warning mt-2"
         >
           <span
@@ -447,12 +446,12 @@
             <div class="col-12">
               <select-multi
                 ref="selectTag"
-                :selected-items="editedTask.tags"
+                :selected-items="task.tags"
                 :all-items="user.tags"
                 :add-new="true"
                 :empty-message="$t('addTags')"
                 :search-placeholder="$t('enterTag')"
-                @changed="editedTask.tags = $event"
+                @changed="task.tags = $event"
                 @addNew="addTag"
               />
             </div>
@@ -471,10 +470,10 @@
               <div class="stat-dropdown-container">
                 <select-list
                   :items="statOptions"
-                  :value="editedTask.attribute"
+                  :value="task.attribute"
                   key-prop="key"
                   active-key-prop="key"
-                  @select="editedTask.attribute = $event.key"
+                  @select="task.attribute = $event.key"
                 >
                   <template #item="{ item, button }">
                     <div class="stat-option-content">
@@ -498,7 +497,7 @@
           </div>
         </div>
         <div
-          v-if="editedTask.type === 'habit' && !groupId"
+          v-if="task.type === 'habit' && !groupId"
           class="option mt-3"
         >
           <div class="form-group">
@@ -509,8 +508,8 @@
             <select-translated-array
               :disabled="challengeAccessRequired"
               :items="['daily', 'weekly', 'monthly']"
-              :value="editedTask.frequency"
-              @select="editedTask.frequency = $event"
+              :value="task.frequency"
+              @select="task.frequency = $event"
             />
           </div>
         </div>
@@ -583,13 +582,13 @@
                       ></div>
                     </div>
                     <input
-                      v-model="editedTask.streak"
+                      v-model="task.streak"
                       class="form-control"
                       type="number"
                       min="0"
                       step="1"
                       required="required"
-                      @blur="validateValue('editedTask.streak')"
+                      @blur="validateValue('task.streak')"
                     >
                   </div>
                 </div>
@@ -605,12 +604,12 @@
                   >{{ $t('adjustCounter') }}</label>
                   <div
                     class="row streak-inputs"
-                    :class="{'both': editedTask.up && editedTask.down}"
+                    :class="{'both': task.up && task.down}"
                   >
                     <div
-                      v-if="editedTask.up"
+                      v-if="task.up"
                       class="positive"
-                      :class="{'col-6': editedTask.down, 'col-12': !editedTask.down}"
+                      :class="{'col-6': task.down, 'col-12': !task.down}"
                     >
                       <div class="input-group">
                         <div class="input-group-prepend positive-addon input-group-icon">
@@ -621,20 +620,20 @@
                           ></div>
                         </div>
                         <input
-                          v-model="editedTask.counterUp"
+                          v-model="task.counterUp"
                           class="form-control"
                           type="number"
                           min="0"
                           step="1"
                           required="required"
-                          @blur="validateValue('editedTask.counterUp')"
+                          @blur="validateValue('task.counterUp')"
                         >
                       </div>
                     </div>
                     <div
-                      v-if="editedTask.down"
+                      v-if="task.down"
                       class="negative"
-                      :class="{'col-6': editedTask.up, 'col-12': !editedTask.up}"
+                      :class="{'col-6': task.up, 'col-12': !task.up}"
                     >
                       <div class="input-group">
                         <div class="input-group-prepend negative-addon input-group-icon">
@@ -645,13 +644,13 @@
                           ></div>
                         </div>
                         <input
-                          v-model="editedTask.counterDown"
+                          v-model="task.counterDown"
                           class="form-control"
                           type="number"
                           min="0"
                           step="1"
                           required="required"
-                          @blur="validateValue('editedTask.counterDown')"
+                          @blur="validateValue('task.counterDown')"
                         >
                       </div>
                     </div>
@@ -675,7 +674,7 @@
                   </label>
                   <div class="input-group">
                     <input
-                      v-model="editedTask.alias"
+                      v-model="task.alias"
                       class="form-control"
                       :placeholder="$t('taskAliasPlaceholder')"
                       type="text"
@@ -701,7 +700,7 @@
               v-html="icons.destroy"
             ></div>
             <span class="delete-text mt-1">
-              {{ $t('deleteTaskType', { type: $t(editedTask.type) }) }}
+              {{ $t('deleteTaskType', { type: $t(task.type) }) }}
             </span>
           </button>
         </div>
@@ -1327,24 +1326,7 @@ export default {
   },
   mixins: [syncTask, autoCompleteHelperMixin],
   // purpose is either create or edit, task is the task created or edited
-  props: {
-    task: {
-      type: Object,
-      required: true,
-    },
-    purpose: {
-      type: String,
-      required: true,
-    },
-    challengeId: {
-      type: String,
-      default: null,
-    },
-    groupId: {
-      type: String,
-      default: null,
-    },
-  },
+  props: ['task', 'purpose', 'challengeId', 'groupId'],
   data () {
     return {
       textbox: null,
@@ -1387,7 +1369,6 @@ export default {
         linkClose: '</a>',
       },
       taskValue: 0,
-      editedTask: { ...this.task },
     };
   },
   computed: {
@@ -1402,12 +1383,12 @@ export default {
     }),
     // region advanced settings
     advancedSettingsShowAdjustCounter () {
-      return this.editedTask.type === 'habit'
+      return this.task.type === 'habit'
         && this.isUserTask && this.purpose === 'edit'
-        && (this.editedTask.up || this.editedTask.down);
+        && (this.task.up || this.task.down);
     },
     advancedSettingsShowRestoreStreak () {
-      return this.editedTask.type === 'daily' && this.isUserTask
+      return this.task.type === 'daily' && this.isUserTask
         && this.purpose === 'edit';
     },
     advancedSettingsShowTaskAlias () {
@@ -1420,10 +1401,10 @@ export default {
     },
     // endregion advanced settings
     checklistEnabled () {
-      return ['daily', 'todo'].indexOf(this.editedTask.type) > -1 && !this.isOriginalChallengeTask;
+      return ['daily', 'todo'].indexOf(this.task.type) > -1 && !this.isOriginalChallengeTask;
     },
     isChallengeTask () {
-      return Boolean(this.editedTask.challenge && this.editedTask.challenge.id);
+      return Boolean(this.task.challenge && this.task.challenge.id);
     },
     isUserTask () {
       return !this.challengeId && !this.groupId;
@@ -1432,57 +1413,57 @@ export default {
       return this.isUserTask && this.isChallengeTask;
     },
     isOriginalChallengeTask () {
-      const isUserChallenge = Boolean(this.editedTask.userId);
+      const isUserChallenge = Boolean(this.task.userId);
       return !isUserChallenge
-        && (this.challengeId || (this.editedTask.challenge && this.editedTask.challenge.id));
+        && (this.challengeId || (this.task.challenge && this.task.challenge.id));
     },
     canDelete () {
-      return this.purpose !== 'create' && this.canDeleteTask(this.editedTask);
+      return this.purpose !== 'create' && this.canDeleteTask(this.task);
     },
     canSave () {
-      return this.editedTask && this.editedTask.text && this.editedTask.text.length > 0;
+      return this.task && this.task.text && this.task.text.length > 0;
     },
     title () {
-      const type = this.$t(this.editedTask.type);
+      const type = this.$t(this.task.type);
       return this.$t(this.purpose === 'edit' ? 'editATask' : 'createTask', { type });
     },
     repeatSuffix () {
-      const { editedTask } = this;
+      const { task } = this;
 
       // once changed it is a string
-      const everyXValue = +editedTask.everyX;
+      const everyXValue = +task.everyX;
 
-      if (editedTask.frequency === 'daily') {
+      if (task.frequency === 'daily') {
         return everyXValue === 1 ? this.$t('day') : this.$t('days');
-      } if (editedTask.frequency === 'weekly') {
+      } if (task.frequency === 'weekly') {
         return everyXValue === 1 ? this.$t('week') : this.$t('weeks');
-      } if (editedTask.frequency === 'monthly') {
+      } if (task.frequency === 'monthly') {
         return everyXValue === 1 ? this.$t('month') : this.$t('months');
-      } if (editedTask.frequency === 'yearly') {
+      } if (task.frequency === 'yearly') {
         return everyXValue === 1 ? this.$t('year') : this.$t('years');
       }
       return null;
     },
     schedulingSummary () {
-      if (!this.editedTask || this.editedTask.type !== 'daily') return '';
-      const { editedTask } = this;
-      const everyXValue = +editedTask.everyX;
+      if (!this.task || this.task.type !== 'daily') return '';
+      const { task } = this;
+      const everyXValue = +task.everyX;
 
       let interval;
-      if (editedTask.frequency === 'daily') {
+      if (task.frequency === 'daily') {
         interval = everyXValue === 1 ? this.$t('everyDay') : this.$t('everyXDays', { count: everyXValue });
-      } else if (editedTask.frequency === 'weekly') {
+      } else if (task.frequency === 'weekly') {
         interval = everyXValue === 1 ? this.$t('everyWeek') : this.$t('everyXWeeks', { count: everyXValue });
-      } else if (editedTask.frequency === 'monthly') {
+      } else if (task.frequency === 'monthly') {
         interval = everyXValue === 1 ? this.$t('everyMonth') : this.$t('everyXMonths', { count: everyXValue });
-      } else if (editedTask.frequency === 'yearly') {
+      } else if (task.frequency === 'yearly') {
         interval = everyXValue === 1 ? this.$t('everyYear') : this.$t('everyXYears', { count: everyXValue });
       } else {
         return '';
       }
 
       let details = '';
-      if (editedTask.frequency === 'weekly') {
+      if (task.frequency === 'weekly') {
         const dayNames = {
           su: 'Sunday',
           m: 'Monday',
@@ -1492,24 +1473,24 @@ export default {
           f: 'Friday',
           s: 'Saturday',
         };
-        const activeDays = Object.keys(editedTask.repeat || {}).filter(d => editedTask.repeat[d]);
+        const activeDays = Object.keys(task.repeat || {}).filter(d => task.repeat[d]);
         if (activeDays.length > 0) {
           details = ` on ${activeDays.map(d => dayNames[d]).join(', ')}`;
         }
-      } else if (editedTask.frequency === 'monthly' && editedTask.startDate) {
-        const dayOfMonth = moment(editedTask.startDate).date();
-        if (editedTask.weeksOfMonth && editedTask.weeksOfMonth.length > 0) {
-          const weekNum = editedTask.weeksOfMonth[0] + 1;
+      } else if (task.frequency === 'monthly' && task.startDate) {
+        const dayOfMonth = moment(task.startDate).date();
+        if (task.weeksOfMonth && task.weeksOfMonth.length > 0) {
+          const weekNum = task.weeksOfMonth[0] + 1;
           const weekStr = String(weekNum);
           const lastDigit = weekStr.slice(-1);
           let suffix = 'th';
           if (lastDigit === '1' && weekStr !== '11') suffix = 'st';
           if (lastDigit === '2' && weekStr !== '12') suffix = 'nd';
           if (lastDigit === '3' && weekStr !== '13') suffix = 'rd';
-          const dayName = moment(editedTask.startDate).format('dddd');
+          const dayName = moment(task.startDate).format('dddd');
           details = ` on the ${weekNum}${suffix} ${dayName} of the month`;
-        } else if (editedTask.daysOfMonth && editedTask.daysOfMonth.length > 0) {
-          const dom = editedTask.daysOfMonth[0];
+        } else if (task.daysOfMonth && task.daysOfMonth.length > 0) {
+          const dom = task.daysOfMonth[0];
           const domStr = String(dom);
           const lastDigit = domStr.slice(-1);
           let suffix = 'th';
@@ -1526,20 +1507,20 @@ export default {
           if (lastDigit === '3' && domStr !== '13') suffix = 'rd';
           details = ` on the ${dayOfMonth}${suffix}`;
         }
-      } else if (editedTask.frequency === 'yearly' && editedTask.startDate) {
-        details = ` on ${moment(editedTask.startDate).format('MMMM Do')}`;
+      } else if (task.frequency === 'yearly' && task.startDate) {
+        details = ` on ${moment(task.startDate).format('MMMM Do')}`;
       }
 
       return `${this.$t('repeats')} ${interval}${details}`;
     },
     schedulingWarning () {
       if (!this.task || this.task.type !== 'daily') return '';
-      const { editedTask } = this;
-      if (editedTask.frequency === 'monthly'
-        && editedTask.weeksOfMonth && editedTask.weeksOfMonth.length > 0
-        && editedTask.weeksOfMonth[0] === 4
-        && editedTask.startDate) {
-        const dayName = moment(editedTask.startDate).format('dddd');
+      const { task } = this;
+      if (task.frequency === 'monthly'
+        && task.weeksOfMonth && task.weeksOfMonth.length > 0
+        && task.weeksOfMonth[0] === 4
+        && task.startDate) {
+        const dayName = moment(task.startDate).format('dddd');
         return this.$t('fifthWeekWarning', { day: dayName });
       }
       return '';
@@ -1548,7 +1529,7 @@ export default {
       get () {
         let repeatsOn = 'dayOfMonth';
 
-        if (this.editedTask.type === 'daily' && this.editedTask.weeksOfMonth && this.editedTask.weeksOfMonth.length > 0) {
+        if (this.task.type === 'daily' && this.task.weeksOfMonth && this.task.weeksOfMonth.length > 0) {
           repeatsOn = 'dayOfWeek';
         }
 
@@ -1559,14 +1540,14 @@ export default {
       },
     },
     selectedTags () {
-      return this.getTagsFor(this.editedTask);
+      return this.getTagsFor(this.task);
     },
     activeFieldText () {
-      if (!this.editedTask) return '';
-      return this.activeField === 'title' ? (this.editedTask.text || '') : (this.editedTask.notes || '');
+      if (!this.task) return '';
+      return this.activeField === 'title' ? (this.task.text || '') : (this.task.notes || '');
     },
     showStatAssignment () {
-      return this.editedTask.type !== 'reward'
+      return this.task.type !== 'reward'
         && !this.groupId
         && this.user.preferences.automaticAllocation === true
         && this.user.preferences.allocationMode === 'taskbased';
@@ -1598,23 +1579,23 @@ export default {
       createTag: 'tags:createTag',
     }),
     cssClass (suffix) {
-      if (!this.editedTask) {
+      if (!this.task) {
         return '';
       }
 
-      return this.getTaskClasses(this.editedTask, `${this.purpose === 'edit' ? 'edit' : 'create'}-modal-${suffix}`);
+      return this.getTaskClasses(this.task, `${this.purpose === 'edit' ? 'edit' : 'create'}-modal-${suffix}`);
     },
     setDifficulty (level) {
       if (this.challengeAccessRequired) return;
-      this.editedTask.priority = level;
+      this.task.priority = level;
     },
     toggleUpDirection () {
       if (this.challengeAccessRequired) return;
-      this.editedTask.up = !this.editedTask.up;
+      this.task.up = !this.task.up;
     },
     toggleDownDirection () {
       if (this.challengeAccessRequired) return;
-      this.editedTask.down = !this.editedTask.down;
+      this.task.down = !this.task.down;
     },
     weekdaysMin (dayNumber) {
       return this.$t(`weekdaysMin${dayNumber}`);
@@ -1623,25 +1604,25 @@ export default {
       return moment(date).format('MM/DD/YYYY');
     },
     calculateMonthlyRepeatDays (newRepeatsOn) {
-      if (!this.editedTask) return;
-      const { editedTask } = this;
+      if (!this.task) return;
+      const { task } = this;
       const repeatsOn = newRepeatsOn || this.repeatsOn;
 
-      if (editedTask.frequency === 'monthly') {
+      if (task.frequency === 'monthly') {
         if (repeatsOn === 'dayOfMonth') {
-          const date = moment(editedTask.startDate).date();
-          editedTask.weeksOfMonth = [];
-          editedTask.daysOfMonth = [date];
+          const date = moment(task.startDate).date();
+          task.weeksOfMonth = [];
+          task.daysOfMonth = [date];
         } else if (repeatsOn === 'dayOfWeek') {
-          const week = Math.ceil(moment(editedTask.startDate).date() / 7) - 1;
-          const dayOfWeek = moment(editedTask.startDate).day();
+          const week = Math.ceil(moment(task.startDate).date() / 7) - 1;
+          const dayOfWeek = moment(task.startDate).day();
           const shortDay = this.dayMapping[dayOfWeek];
-          editedTask.daysOfMonth = [];
-          editedTask.weeksOfMonth = [week];
-          for (const key of Object.keys(editedTask.repeat)) {
-            editedTask.repeat[key] = false;
+          task.daysOfMonth = [];
+          task.weeksOfMonth = [week];
+          for (const key of Object.keys(task.repeat)) {
+            task.repeat[key] = false;
           }
-          editedTask.repeat[shortDay] = true;
+          task.repeat[shortDay] = true;
         }
       }
     },
@@ -1649,49 +1630,49 @@ export default {
       if (!this.canSave) return;
       if (this.newChecklistItem) this.addChecklistItem();
 
-      if (this.editedTask.type === 'reward') {
+      if (this.task.type === 'reward') {
         this.validateValue('taskValue');
-        this.editedTask.value = this.taskValue;
+        this.task.value = this.taskValue;
       }
 
       if (this.purpose === 'create') {
         if (this.challengeId) {
           const response = await this.$store.dispatch('tasks:createChallengeTasks', {
             challengeId: this.challengeId,
-            tasks: [this.editedTask],
+            tasks: [this.task],
           });
-          Object.assign(this.editedTask, response);
-          this.$emit('taskCreated', this.editedTask);
+          Object.assign(this.task, response);
+          this.$emit('taskCreated', this.task);
         } else if (this.groupId) {
           const response = await this.$store.dispatch('tasks:createGroupTasks', {
             groupId: this.groupId,
-            tasks: [this.editedTask],
+            tasks: [this.task],
           });
-          Object.assign(this.editedTask, response);
+          Object.assign(this.task, response);
           await this.$store.dispatch('tasks:assignTask', {
-            taskId: this.editedTask._id,
+            taskId: this.task._id,
             assignedUserIds: this.assignedMembers,
           });
           this.assignedMembers.forEach(memberId => {
-            if (!this.editedTask.assignedUsersDetail) this.editedTask.assignedUsersDetail = {};
-            this.editedTask.assignedUsersDetail[memberId] = {
+            if (!this.task.assignedUsersDetail) this.task.assignedUsersDetail = {};
+            this.task.assignedUsersDetail[memberId] = {
               assignedDate: new Date(),
               assigningUsername: this.user.auth.local.username,
               completed: false,
             };
           });
-          this.$emit('taskCreated', this.editedTask);
+          this.$emit('taskCreated', this.task);
         } else {
           this.createTask(this.task);
         }
       } else {
-        await this.saveTask(this.editedTask);
-        this.$emit('taskEdited', this.editedTask);
+        await this.saveTask(this.task);
+        this.$emit('taskEdited', this.task);
       }
       this.$root.$emit('bv::hide::modal', 'task-modal');
     },
     async destroy () {
-      const type = this.$t(this.editedTask.type);
+      const type = this.$t(this.task.type);
       const confirmed = await new Promise(resolve => {
         this.$root.$emit('habitica:delete-task-confirm', {
           message: this.$t('sureDeleteType', { type }),
@@ -1700,8 +1681,8 @@ export default {
         });
       });
       if (!confirmed) return;
-      this.destroyTask(this.editedTask);
-      this.$emit('taskDestroyed', this.editedTask);
+      this.destroyTask(this.task);
+      this.$emit('taskDestroyed', this.task);
       this.$root.$emit('bv::hide::modal', 'task-modal');
     },
     cancel () {
@@ -1718,12 +1699,12 @@ export default {
       const assignedIndex = this.assignedMembers.indexOf(memberId);
       if (assignedIndex === -1) {
         await this.$store.dispatch('tasks:unassignTask', {
-          taskId: this.editedTask._id,
+          taskId: this.task._id,
           userId: memberId,
         });
       } else {
         await this.$store.dispatch('tasks:assignTask', {
-          taskId: this.editedTask._id,
+          taskId: this.task._id,
           assignedUserIds: [memberId],
         });
       }
@@ -1732,7 +1713,7 @@ export default {
       if (this.purpose === 'edit') {
         for (const assignedMember of this.assignedMembers) {
           await this.$store.dispatch('tasks:unassignTask', { // eslint-disable-line no-await-in-loop
-            taskId: this.editedTask._id,
+            taskId: this.task._id,
             userId: assignedMember,
           });
         }
@@ -1762,9 +1743,9 @@ export default {
     },
     selectedAutocomplete (newText, newCaret) {
       if (this.activeField === 'title') {
-        this.editedTask.text = newText;
+        this.task.text = newText;
       } else {
-        this.editedTask.notes = newText;
+        this.task.notes = newText;
       }
       this.$nextTick(() => {
         this.textbox.setSelectionRange(newCaret, newCaret);
@@ -1774,7 +1755,7 @@ export default {
     async addTag (name) {
       const tagResult = await this.createTag({ name });
 
-      this.editedTask.tags.push(tagResult.id);
+      this.task.tags.push(tagResult.id);
     },
     validateValue (path) {
       const value = get(this, path);

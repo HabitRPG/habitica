@@ -11,12 +11,7 @@
 import { TAVERN_ID } from '@/../../common/script/constants';
 
 export default {
-  props: {
-    group: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['group'],
   computed: {
     toPath () {
       if (this.group._id === TAVERN_ID) {

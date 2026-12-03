@@ -28,16 +28,7 @@ export default {
     BaseNotification,
   },
   mixins: [seasonalNPC],
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-    canRemove: {
-      type: Boolean,
-      default: false,
-    },
-  },
+  props: ['notification', 'canRemove'],
   methods: {
     action () {
       this.$root.$emit('bv::show::modal', 'new-stuff');

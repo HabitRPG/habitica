@@ -68,12 +68,7 @@ export default {
   components: {
     BaseNotification,
   },
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['notification'],
   computed: {
     ...mapState({ user: 'user.data' }),
   },

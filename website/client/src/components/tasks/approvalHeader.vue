@@ -37,16 +37,7 @@
 import { mapState } from '@/libs/store';
 
 export default {
-  props: {
-    task: {
-      type: Object,
-      required: true,
-    },
-    group: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['task', 'group'],
   computed: {
     ...mapState({ user: 'user.data' }),
     message () {

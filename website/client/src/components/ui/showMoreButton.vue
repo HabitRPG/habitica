@@ -9,6 +9,12 @@
   </button>
 </template>
 
+<script>
+export default {
+  props: ['showAll'],
+};
+</script>
+
 <style scoped lang="scss">
   @import '@/assets/scss/colors.scss';
 
@@ -38,14 +44,3 @@
     }
   }
 </style>
-
-<script>
-export default {
-  props: {
-    showAll: {
-      type: Boolean,
-      required: true,
-    },
-  },
-};
-</script>

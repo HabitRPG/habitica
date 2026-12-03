@@ -167,31 +167,13 @@ export default {
   },
   mixins: [userStateMixin],
   props: {
-    chat: {
-      type: Array,
-      required: true,
-    },
-    groupType: {
-      type: String,
-      required: true,
-    },
-    groupId: {
-      type: String,
-      required: true,
-    },
-    groupName: {
-      type: String,
-      required: true,
-    },
+    chat: {},
+    groupType: {},
+    groupId: {},
+    groupName: {},
 
-    isLoading: {
-      type: Boolean,
-      required: false,
-    },
-    canLoadMore: {
-      type: Boolean,
-      required: false,
-    },
+    isLoading: Boolean,
+    canLoadMore: Boolean,
   },
   data () {
     return {

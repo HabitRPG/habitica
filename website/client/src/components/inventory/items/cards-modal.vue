@@ -43,12 +43,7 @@ export default {
   directives: {
     markdown,
   },
-  props: {
-    cardOptions: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['cardOptions'],
   computed: {
     ...mapState({
       user: 'user.data',

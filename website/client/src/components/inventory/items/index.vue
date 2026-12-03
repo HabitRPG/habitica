@@ -91,25 +91,25 @@
             >
               <template
                 slot="popoverContent"
-                slot-scope="popoverContext"
+                slot-scope="context"
               >
                 <h4 class="popover-content-title">
-                  {{ popoverContext.item.text }}
+                  {{ context.item.text }}
                 </h4>
                 <div
                   v-if="!currentDraggingPotion"
                   class="popover-content-text"
                 >
-                  {{ popoverContext.item.notes }}
+                  {{ context.item.notes }}
                 </div>
               </template>
               <template
                 slot="itemBadge"
-                slot-scope="badgeContext"
+                slot-scope="context"
               >
                 <countBadge
                   :show="true"
-                  :count="badgeContext.item.quantity"
+                  :count="context.item.quantity"
                 />
               </template>
             </item>
@@ -141,25 +141,25 @@
             >
               <template
                 slot="popoverContent"
-                slot-scope="popoverContext"
+                slot-scope="context"
               >
                 <h4 class="popover-content-title">
-                  {{ popoverContext.item.text }}
+                  {{ context.item.text }}
                 </h4>
                 <div
                   v-if="!currentDraggingEgg"
                   class="popover-content-text"
                 >
-                  {{ popoverContext.item.notes }}
+                  {{ context.item.notes }}
                 </div>
               </template>
               <template
                 slot="itemBadge"
-                slot-scope="badgeContext"
+                slot-scope="context"
               >
                 <countBadge
                   :show="true"
-                  :count="badgeContext.item.quantity"
+                  :count="context.item.quantity"
                 />
               </template>
             </item>
@@ -186,37 +186,37 @@
             >
               <template
                 slot="popoverContent"
-                slot-scope="popoverContext"
+                slot-scope="context"
               >
                 <div
                   v-if="group.key === 'quests'"
                   class="questPopover"
                 >
                   <h4 class="popover-content-title">
-                    {{ popoverContext.item.text }}
+                    {{ context.item.text }}
                   </h4>
                   <questInfo
-                    :quest="popoverContext.item"
+                    :quest="context.item"
                     :purchased="true"
                   />
                 </div>
                 <div v-else>
                   <h4 class="popover-content-title">
-                    {{ popoverContext.item.text }}
+                    {{ context.item.text }}
                   </h4>
                   <div
                     class="popover-content-text"
-                    v-html="popoverContext.item.notes"
+                    v-html="context.item.notes"
                   ></div>
                 </div>
               </template>
               <template
                 slot="itemBadge"
-                slot-scope="badgeContext"
+                slot-scope="context"
               >
                 <countBadge
                   :show="true"
-                  :count="badgeContext.item.quantity"
+                  :count="context.item.quantity"
                 />
               </template>
             </item>

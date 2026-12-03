@@ -70,14 +70,8 @@ A simplified dropdown component that doesn't rely on buttons as toggles  like bo
 <script>
 export default {
   props: {
-    right: {
-      type: Boolean,
-      default: true,
-    },
-    openStatus: {
-      type: Number,
-      default: undefined,
-    },
+    right: Boolean,
+    openStatus: Number,
   },
   data () {
     return {

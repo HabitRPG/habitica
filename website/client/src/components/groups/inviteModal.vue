@@ -132,16 +132,7 @@ const INVITE_DEFAULTS = { text: '', error: null, valid: null };
 
 export default {
   mixins: [notifications],
-  props: {
-    group: {
-      type: Object,
-      default: () => ({}),
-    },
-    groupType: {
-      type: String,
-      default: '',
-    },
-  },
+  props: ['group', 'groupType'],
   data () {
     return {
       invites: [clone(INVITE_DEFAULTS), clone(INVITE_DEFAULTS)],

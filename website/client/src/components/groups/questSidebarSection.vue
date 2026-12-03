@@ -657,12 +657,7 @@ export default {
     Sprite,
   },
   mixins: [questActionsMixin],
-  props: {
-    group: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['group'],
   data () {
     return {
       icons: Object.freeze({

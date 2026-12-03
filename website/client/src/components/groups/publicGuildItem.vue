@@ -231,20 +231,7 @@ export default {
     categoryTags,
   },
   mixins: [groupUtilities],
-  props: {
-    guild: {
-      type: Object,
-      required: true,
-    },
-    displayLeave: {
-      type: Boolean,
-      default: false,
-    },
-    displayGemBank: {
-      type: Boolean,
-      default: false,
-    },
-  },
+  props: ['guild', 'displayLeave', 'displayGemBank'],
   data () {
     return {
       MAX_SUMMARY_SIZE_FOR_GUILDS,

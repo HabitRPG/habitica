@@ -46,12 +46,7 @@ export default {
     PinBadge,
   },
   mixins: [pinUtils],
-  props: {
-    item: {
-      type: Object,
-      required: true,
-    },
-  },
+  props: ['item'],
   computed: {
     ...mapState({
       user: 'user.data',

@@ -31,18 +31,9 @@ import SelectList from '@/components/ui/selectList';
 export default {
   components: { SelectList },
   props: {
-    label: {
-      type: String,
-      required: true,
-    },
-    items: {
-      type: Array,
-      required: true,
-    },
-    initialItem: {
-      type: Object,
-      required: true,
-    },
+    label: String,
+    items: Array,
+    initialItem: Object,
     withIcon: {
       type: Boolean,
       default: false,

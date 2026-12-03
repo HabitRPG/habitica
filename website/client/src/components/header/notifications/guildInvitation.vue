@@ -33,16 +33,7 @@ export default {
   components: {
     BaseNotification,
   },
-  props: {
-    notification: {
-      type: Object,
-      required: true,
-    },
-    canRemove: {
-      type: Boolean,
-      default: false,
-    },
-  },
+  props: ['notification', 'canRemove'],
   computed: {
     ...mapState({ user: 'user.data' }),
     isPublicGuild () {

@@ -53,28 +53,7 @@ import tierNPC from '@/assets/svg/tier-npc.svg?raw';
 
 export default {
   mixins: [styleHelper],
-  props: {
-    user: {
-      type: Object,
-      default: null,
-    },
-    name: {
-      type: String,
-      default: null,
-    },
-    backer: {
-      type: Object,
-      default: null,
-    },
-    contributor: {
-      type: Object,
-      default: null,
-    },
-    hideTooltip: {
-      type: Boolean,
-      default: false,
-    },
-  },
+  props: ['user', 'name', 'backer', 'contributor', 'hideTooltip'],
   data () {
     return {
       icons: Object.freeze({
