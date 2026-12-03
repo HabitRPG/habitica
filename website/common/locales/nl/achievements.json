@@ -179,5 +179,6 @@
     "achievementQuestCount100": "Ultieme Avonturier",
     "achievementQuestCountSingleText": "1 Queeste voltooid. Voortgang naar de volgende prestatie: <%= progress %>/<%= target %> Queesten voltooid",
     "achievementQuestCountMultipleText": "<%= count %> Queesten voltooid. Voortgang naar de volgende prestatie: <%= progress %>/<%= target %> Queesten voltooid",
-    "achievementQuestCountMaximumText": "Deze speler heeft <%= count %> Queesten voltooid om de Ultieme Avonturier te worden, geweldig!"
+    "achievementQuestCountMaximumText": "Deze speler heeft <%= count %> Queesten voltooid om de Ultieme Avonturier te worden, geweldig!",
+    "achievementHatchedPetNotifText": "Er zijn zoveel Huisdieren te verzamelen, je vindt vast je favoriet. Als je die voert, groeit hij misschien…"
 }

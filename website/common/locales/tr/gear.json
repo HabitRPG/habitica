@@ -3614,5 +3614,6 @@
     "weaponSpecialFall2026MageText": "Zehirli Mantar Asası",
     "weaponSpecialFall2026MageNotes": "Hiçbir yere mantar büyüsü olmada gitme, özellikle zehri kaotik bir durumu yönetilebilir hale getirebiliyorsa. Zekayı <%= int %> ve Algıyı <%= int %> artırır. Sınırlı Sürüm 2026 Sonbahar Ekipmanı.",
     "weaponMystery202610Text": "Optik Küre",
-    "weaponMystery202610Notes": "Gözetçi, silah yada küçük uçan arkadaş? Sana kalmış. Hiçbir fayda sağlamaz. Ekim 2026 Abonelik Eşyası."
+    "weaponMystery202610Notes": "Gözetçi, silah yada küçük uçan arkadaş? Sana kalmış. Hiçbir fayda sağlamaz. Ekim 2026 Abonelik Eşyası.",
+    "classLockedItemShort": "Bu eşya sadece spesifik bir sınıf için erişilebilir"
 }

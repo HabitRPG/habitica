@@ -129,7 +129,7 @@
     "healerText": "醫師對於突如其來的傷害擁有強大的抵抗能力，同時還能保護夥伴。未完成的每日任務和壞習慣都不是醫師的對手。而且他們總是有辦法從失敗中恢復生命。如果您熱衷於輔助其他隊友或是享受從死神手中奪回生命的快感，就來加入醫師的行列吧！",
     "optOutOfClasses": "暫時不選擇",
     "chooseClass": "選擇您的職業",
-    "chooseClassLearnMarkdown": "[進一步了解 Habitica 的職業系統](/static/faq#what-classes)",
+    "chooseClassLearnMarkdown": "[進一步了解 Habitica 的職業系統](<%= classLink %>)",
     "optOutOfClassesText": "還沒想好該選什麼職業嗎？不用急！如果您暫時不想做選擇，您可以在<%= linkOpen %>「常見問題」<%= linkClose %>閱讀每個職業的介紹，等您準備好了，再前往「設定」啟用職業系統。",
     "selectClass": "選擇<%= heroClass %>",
     "select": "選擇",
@@ -198,7 +198,7 @@
     "autoAllocate": "自動分配",
     "pointsAvailable": "可用點數",
     "intTaskText": "提高從任務當中獲得的經驗值。同時提升你的法力值上限和法力值回復速度。",
-    "allocationMethod": "",
-    "statAllocationInfo": "",
-    "assignedStat": ""
+    "allocationMethod": "分配方式",
+    "statAllocationInfo": "每提升一級，你便會獲得 1 點屬性點數。你可以手動分配，也可以選擇一種自動分配方式，交由遊戲代為分配。",
+    "assignedStat": "已分配屬性"
 }

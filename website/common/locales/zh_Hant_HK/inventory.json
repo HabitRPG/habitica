@@ -1,1 +1,10 @@
-{}
+{
+    "noItemsAvailableForType": "你無<%= type %>。",
+    "foodItemType": "寵物糧",
+    "eggsItemType": "寵物蛋",
+    "hatchingPotionsItemType": "孵化藥水",
+    "specialItemType": "特殊物品",
+    "lockedItem": "未解鎖物品",
+    "petAndMount": "寵物同坐騎",
+    "allItems": "所有物品"
+}

@@ -240,9 +240,9 @@
     "general": "Általános",
     "newMessage": "Új üzenet",
     "targetUserNotExist": "A megadott felhasználó ('<%= userName %>') nem létezik.",
-    "rememberToBeKind": "Ne feledd, hogy légy kedves, tisztelettudó, és tartsd be a <%= linkOpen %>Közösségi irányelveket<%= linkClose %>.",
+    "rememberToBeKind": "Kérjük, légy kedves és tisztelettudó, és tartsd be a <%= linkOpen %>Közösségi irányelveket<%= linkClose %>.",
     "gem": "Gyémánt",
     "confirmPurchase": "Vásárlás megerősítése",
-    "avoidSPI": "",
-    "avoidSPIDetails": ""
+    "avoidSPI": "Kerüld a személyes érzékeny adatok megadását",
+    "avoidSPIDetails": "A magánszférád védelme érdekében ne add meg <%= firstLink %>érzékeny személyes adataidat<%= linkClose %> a Habitica használata közben. A fiókadataid, a feladataiddal együtt, a szervereinken tárolódnak, így bármelyik eszközödről elérheted őket.<br><br>Ha többet szeretnél megtudni, olvasd el az <%= secondLink %>Adatvédelmi nyilatkozatunkat<%= linkClose %>."
 }

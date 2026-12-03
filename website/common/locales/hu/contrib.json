@@ -43,6 +43,6 @@
     "surveysSingle": "Segítette a Habitica fejlődését egy kérdőív kitöltésével vagy nagyobb tesztben való részvétellel. Köszönjük!",
     "surveysMultiple": "Segítette Habitica fejlődését <%= count %> alkalommal, egy kérdőív kitöltésével vagy nagyobb tesztben való részvétellel. Köszönjük!",
     "blurbHallPatrons": "Ez a Mecénások csarnoka, ahol megemlékezünk azokról a nemes kalandorokról, akik támogatták az eredeti Kickstarter projektet. Hálásak vagyunk, hogy a Habitica valósággá válhatott!",
-    "blurbHallContributors": "Ez itt a Közreműködők csarnoka, ahol a Habitica nyílt forráskódú közreműködőit ünnepeljük. Akár kóddal, grafikával, zenével, írással vagy akár pusztán segítőkészséggel járultak hozzá, mindannyian kiérdemelték a <%= linkRewards %>gyémántokat, exkluzív felszereléseket<%= linkClose %> és a <%= linkTiers %>rangos címeket<%= linkClose %>. Te is hozzájárulhatsz a Habiticához! <%= linkContributing %>Tudj meg többet itt.<%= linkClose %>",
+    "blurbHallContributors": "Ez itt a Közreműködők csarnoka, ahol a Habitica nyílt forráskódú közreműködőit ünnepeljük. Legyen szó kódról, grafikáról, zenéről, írásról vagy akár csak segítőkészségről, mindannyian kiérdemelték a <%= linkRewards %>gyémántokat, az exkluzív felszerelést<%= linkClose %> és a <%= linkTiers %>rangos címeket<%= linkClose %>. Te is hozzájárulhatsz a Habitica fejlesztéséhez! <%= linkContributing %>Tudj meg többet itt<%= linkClose %>.",
     "noPrivAccess": "Nincs meg a szükséges jogosultságod."
 }
