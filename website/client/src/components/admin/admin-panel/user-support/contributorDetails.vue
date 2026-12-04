@@ -165,18 +165,13 @@ const permissionList = [
   },
   {
     key: 'userSupport',
-    name: 'User Support',
-    description: 'Access this form, access purchase history',
+    name: 'User Support & Mdoeration',
+    description: 'Access admin panel and moderator actions',
   },
   {
     key: 'news',
     name: 'News Poster',
     description: 'Bailey CMS',
-  },
-  {
-    key: 'moderator',
-    name: 'Community Moderator',
-    description: 'Ban and mute users, access chat flags, manage social spaces',
   },
   {
     key: 'challengeAdmin',

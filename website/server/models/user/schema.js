@@ -224,7 +224,6 @@ export const UserSchema = new Schema({
     news: Boolean,
     userSupport: Boolean, // access User Support feature in Admin Panel
     challengeAdmin: Boolean, // Can manage and administrate challenges
-    moderator: Boolean, // Can ban, flag users and manage social spaces
     accessControl: Boolean, // Can manage IP and client blockers
     coupons: Boolean, // Can generate and request coupons
   },

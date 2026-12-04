@@ -25,7 +25,7 @@
         >
         </div>
         <div
-          v-if="hasPermission(userLoggedIn, 'moderator') && hero.auth.blocked"
+          v-if="hasPermission(userLoggedIn, 'userSupport') && hero.auth.blocked"
           class="blocked-banned mb-3 mx-4 py-2 px-3
             d-flex align-items-middle justify-content-center"
         >
@@ -218,7 +218,7 @@
 
                 <!-- REST OF DROPDOWN ONLY VISIBLE IF ADMIN -->
                 <div
-                  v-if="hasPermission(userLoggedIn, 'moderator')"
+                  v-if="hasPermission(userLoggedIn, 'userSupport')"
                 >
                   <!-- ADMIN TOOLS HEADER -->
                   <div
@@ -231,7 +231,7 @@
 
                   <!-- ADMIN PANEL -->
                   <b-dropdown-item
-                    v-if="hasPermission(userLoggedIn, 'userSupport')"
+                    v-if="canViewAdminPanel"
                     class="selectListItem"
                     @click="openAdminPanel()"
                   >
@@ -995,6 +995,7 @@ import achievementsLib from '@/../../common/script/libs/achievements';
 import Content from '@/../../common/script/content';
 import toggleSwitch from '../ui/toggleSwitch';
 import { mapState } from '@/libs/store';
+import { ADMIN_PANEL_ENABLED } from '@/libs/consts';
 
 import MemberDetails from '../memberDetails';
 import markdown from '@/directives/markdown';
@@ -1124,11 +1125,14 @@ export default {
     // userBanned () {
     //   return this.userLoggedIn.auth.blocked.valueOf(this.user._id.auth.blocked);
     // },
+    canViewAdminPanel () {
+      return ADMIN_PANEL_ENABLED && this.hasPermission(this.userLoggedIn, 'userSupport');
+    },
     canReport () {
       if (!this.user || !this.user.profile || !this.user.profile.flags) {
         return true;
       }
-      return Boolean(this.hasPermission(this.userLoggedIn, 'moderator')
+      return Boolean(this.hasPermission(this.userLoggedIn, 'userSupport')
         || !this.user.profile.flags[this.userLoggedIn._id]);
     },
   },
@@ -1232,7 +1236,7 @@ export default {
         this.user = user;
       }
 
-      if (this.hasPermission(this.userLoggedIn, 'moderator')) {
+      if (this.hasPermission(this.userLoggedIn, 'userSupport')) {
         this.hero = await this.$store.dispatch('hall:getHero', { uuid: this.user._id });
       }
 

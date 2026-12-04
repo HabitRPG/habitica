@@ -424,7 +424,7 @@ export default {
       return date.toString();
     },
     userIsModerator () {
-      return this.hasPermission(this.user, 'moderator');
+      return this.hasPermission(this.user, 'userSupport');
     },
     isSystemMessage () {
       return this.msg.uuid === 'system';

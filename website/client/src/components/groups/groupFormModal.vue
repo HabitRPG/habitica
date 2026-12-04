@@ -458,7 +458,7 @@ export default {
       return this.workingGroup.type === 'party';
     },
     isAdmin () {
-      return Boolean(this.hasPermission(this.user, 'moderator'));
+      return Boolean(this.hasPermission(this.user, 'userSupport'));
     },
   },
   watch: {

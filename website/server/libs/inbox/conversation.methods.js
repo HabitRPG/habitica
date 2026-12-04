@@ -96,7 +96,7 @@ export async function listConversations (owner, page) {
 
       const isOwnerBlocked = user.blocks.includes(owner._id);
 
-      conversation.canReceive = !(user.optOut || isOwnerBlocked) || User.hasPermission(owner.permissions, 'moderator');
+      conversation.canReceive = !(user.optOut || isOwnerBlocked) || User.hasPermission(owner.permissions, 'userSupport');
     }
 
     return conversation;

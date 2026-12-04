@@ -394,7 +394,7 @@ export default {
       return this.user._id === this.group.leader._id;
     },
     isAdmin () {
-      return Boolean(this.hasPermission(this.user, 'moderator'));
+      return Boolean(this.hasPermission(this.user, 'userSupport'));
     },
     isMember () {
       return this.isMemberOfGroup(this.user, this.group);
