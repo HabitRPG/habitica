@@ -46,5 +46,10 @@ export default {
       editedGroup: { ...this.group },
     };
   },
+  watch: {
+    group () {
+      this.editedGroup = { ...this.group };
+    },
+  },
 };
 </script>

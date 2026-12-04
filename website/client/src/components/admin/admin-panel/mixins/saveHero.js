@@ -14,6 +14,11 @@ export default {
       editedHero: { ...this.hero },
     };
   },
+  watch: {
+    hero () {
+      this.editedHero = { ...this.hero };
+    },
+  },
   methods: {
     async saveHero ({
       hero,

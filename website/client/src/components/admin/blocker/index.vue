@@ -67,7 +67,7 @@
             <BlockerForm
               v-if="blocker._id === editedBlockerId"
               :blocker="blocker"
-              @save="saveBlocker(blocker)"
+              @save="saveBlocker"
               @cancel="editedBlockerId = null"
             />
             <template v-else>

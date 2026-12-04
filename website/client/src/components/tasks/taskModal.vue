@@ -1281,6 +1281,7 @@
 <script>
 import axios from 'axios';
 import moment from 'moment';
+import cloneDeep from 'lodash/cloneDeep';
 import get from 'lodash/get';
 import set from 'lodash/set';
 import Datepicker from '@/components/ui/datepicker';
@@ -1330,7 +1331,7 @@ export default {
   props: {
     task: {
       type: Object,
-      required: true,
+      default: null,
     },
     purpose: {
       type: String,
@@ -1387,7 +1388,7 @@ export default {
         linkClose: '</a>',
       },
       taskValue: 0,
-      editedTask: { ...this.task },
+      editedTask: cloneDeep(this.task || {}),
     };
   },
   computed: {
@@ -1533,7 +1534,7 @@ export default {
       return `${this.$t('repeats')} ${interval}${details}`;
     },
     schedulingWarning () {
-      if (!this.task || this.task.type !== 'daily') return '';
+      if (!this.editedTask || this.editedTask.type !== 'daily') return '';
       const { editedTask } = this;
       if (editedTask.frequency === 'monthly'
         && editedTask.weeksOfMonth && editedTask.weeksOfMonth.length > 0
@@ -1576,10 +1577,10 @@ export default {
     task () {
       this.syncTask();
     },
-    'task.startDate': function taskStartDate () {
+    'editedTask.startDate': function taskStartDate () {
       this.calculateMonthlyRepeatDays();
     },
-    'task.frequency': function taskFrequency () {
+    'editedTask.frequency': function taskFrequency () {
       this.calculateMonthlyRepeatDays();
     },
   },
@@ -1682,7 +1683,7 @@ export default {
           });
           this.$emit('taskCreated', this.editedTask);
         } else {
-          this.createTask(this.task);
+          this.createTask(this.editedTask);
         }
       } else {
         await this.saveTask(this.editedTask);
