@@ -1,3 +1,4 @@
+import nconf from 'nconf';
 import {
   createAndPopulateGroup,
   generateUser,
@@ -7,7 +8,7 @@ import { MAX_SUMMARY_SIZE_FOR_GUILDS } from '../../../../../website/common/scrip
 
 describe('PUT /group', () => {
   let leader; let nonLeader; let groupToUpdate; let
-    adminUser;
+    adminUser; let nconfStub;
   const groupName = 'Test Public Guild';
   const groupType = 'guild';
   const groupUpdatedName = 'Test Public Guild Updated';
@@ -17,6 +18,12 @@ describe('PUT /group', () => {
       name: 'Initial Category',
     },
   ];
+
+  before(() => {
+    nconfStub = sandbox.stub(nconf, 'get');
+    nconfStub.withArgs('BASE_URL').returns('https://example.com');
+    nconfStub.withArgs('DEBUG_ENABLED').returns(true);
+  });
 
   beforeEach(async () => {
     const { group, groupLeader, members } = await createAndPopulateGroup({
@@ -33,6 +40,10 @@ describe('PUT /group', () => {
     groupToUpdate = group;
     leader = groupLeader;
     nonLeader = members[0]; // eslint-disable-line prefer-destructuring
+  });
+
+  after(() => {
+    nconfStub.restore();
   });
 
   it('returns an error when a user that is not an admin or group leader tries to update', async () => {
@@ -141,6 +152,7 @@ describe('PUT /group', () => {
       },
       upgradeToGroupPlan: true,
     });
+    await groupLeader.updateOne({ permissions: {} });
 
     const updateGroupDetails = {
       id: group._id,
@@ -157,7 +169,7 @@ describe('PUT /group', () => {
     // Update the bannedWordsAllowed property for the group
     const response = await groupLeader.put(`/groups/${group._id}`, updateGroupDetails);
 
-    expect(groupLeader.permissions.fullAccess).to.eql(true);
+    expect(groupLeader.permissions.userSupport).to.eql(true);
     expect(response.bannedWordsAllowed).to.eql(true);
   });
 
