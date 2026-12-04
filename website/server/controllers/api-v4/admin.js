@@ -242,7 +242,7 @@ api.validateSubscriptionPaymentDetails = {
 api.getGroup = {
   method: 'GET',
   url: '/admin/groups/:groupId',
-  middlewares: [ensureAdminPanelEnabled, authWithHeaders(), ensurePermission('groupSupport')],
+  middlewares: [ensureAdminPanelEnabled, authWithHeaders(), ensurePermission('userSupport')],
   async handler (req, res) {
     req.checkParams('groupId', res.t('groupIdRequired')).notEmpty().isUUID();
 

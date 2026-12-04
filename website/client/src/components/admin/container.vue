@@ -9,7 +9,7 @@
         {{ $t('adminPanel') }}
       </router-link>
       <router-link
-        v-if="hasPermission(user, 'groupSupport')"
+        v-if="hasPermission(user, 'userSupport')"
         class="nav-link"
         :to="{name: 'groupAdmin'}"
       >

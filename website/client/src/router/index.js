@@ -232,7 +232,7 @@ const router = new VueRouter({
           component: GroupAdminPage,
           meta: {
             privilegeNeeded: [ // any one of these is enough to give access
-              'groupSupport',
+              'userSupport',
             ],
           },
           children: [
@@ -242,7 +242,7 @@ const router = new VueRouter({
               component: GroupAdminGroupPage,
               meta: {
                 privilegeNeeded: [
-                  'groupsSupport',
+                  'userSupport',
                 ],
               },
             },

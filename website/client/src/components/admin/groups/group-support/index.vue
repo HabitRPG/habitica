@@ -1,5 +1,5 @@
 <template>
-  <div v-if="hasPermission(user, 'groupSupport')">
+  <div v-if="hasPermission(user, 'userSupport')">
     <h2>{{ group.name }}</h2>
     <supportContainer
       :title="$t('groupData')"
