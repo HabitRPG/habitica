@@ -1038,11 +1038,11 @@ export default {
   props: {
     userId: {
       type: String,
-      required: true,
+      default: null,
     },
     startingPage: {
       type: String,
-      required: true,
+      default: null,
     },
   },
   data () {

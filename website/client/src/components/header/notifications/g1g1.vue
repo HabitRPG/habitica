@@ -136,7 +136,7 @@ export default {
     },
     eventKey: {
       type: String,
-      required: true,
+      default: null,
     },
   },
   data () {

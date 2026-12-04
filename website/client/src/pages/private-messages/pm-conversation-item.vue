@@ -211,7 +211,7 @@ export default {
   props: {
     activeKey: {
       type: String,
-      required: true,
+      default: null,
     },
     uuid: {
       type: String,
@@ -223,11 +223,11 @@ export default {
     },
     displayName: {
       type: String,
-      required: true,
+      default: null,
     },
     username: {
       type: String,
-      required: true,
+      default: null,
     },
     contributor: {
       type: Object,
@@ -238,8 +238,8 @@ export default {
       required: true,
     },
     lastMessageDate: {
-      type: String,
-      required: true,
+      type: [String, Date],
+      default: null,
     },
   },
   data () {

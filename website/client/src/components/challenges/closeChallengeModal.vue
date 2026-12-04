@@ -366,15 +366,15 @@ export default {
   props: {
     challengeId: {
       type: String,
-      required: true,
+      default: null,
     },
     prize: {
       type: Number,
-      required: true,
+      default: null,
     },
     flagCount: {
       type: Number,
-      required: true,
+      default: null,
     },
   },
   data () {

@@ -169,19 +169,19 @@ export default {
   props: {
     chat: {
       type: Array,
-      required: true,
+      default: () => [],
     },
     groupType: {
       type: String,
-      required: true,
+      default: null,
     },
     groupId: {
       type: String,
-      required: true,
+      default: null,
     },
     groupName: {
       type: String,
-      required: true,
+      default: null,
     },
 
     isLoading: {

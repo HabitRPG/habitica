@@ -209,7 +209,7 @@ export default {
     },
     conversationOpponentUser: {
       type: Object,
-      required: true,
+      default: null,
     },
   },
   data () {

@@ -74,7 +74,7 @@ export default {
   props: {
     text: {
       type: String,
-      required: true,
+      default: '',
     },
     caretPosition: {
       type: Number,
@@ -85,8 +85,8 @@ export default {
       required: true,
     },
     textbox: {
-      type: Object,
-      required: true,
+      type: HTMLElement,
+      default: null,
     },
   },
   data () {

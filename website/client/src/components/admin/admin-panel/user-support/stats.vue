@@ -30,27 +30,27 @@
           v-model="editedHero.stats.exp"
           label="Experience"
           color="yellow-label"
-          min="0"
+          :min="0"
           :max="maxFieldHardCap"
         />
         <stats-row
           v-model="editedHero.stats.mp"
           label="Mana"
           color="blue-label"
-          min="0"
+          :min="0"
           :max="maxFieldHardCap"
         />
         <stats-row
           v-model="editedHero.stats.lvl"
           label="Level"
           step="1"
-          min="0"
+          :min="0"
           :max="maxLevelHardCap"
         />
         <stats-row
           v-model="editedHero.stats.gp"
           label="Gold"
-          min="0"
+          :min="0"
           :max="maxFieldHardCap"
         />
         <div class="form-group row">
@@ -85,7 +85,7 @@
         <stats-row
           v-model="editedHero.stats.points"
           label="Unallocated"
-          min="0"
+          :min="0"
           step="1"
           :max="maxStatPoints"
         />
@@ -93,7 +93,7 @@
           v-model="editedHero.stats.str"
           label="Strength"
           color="red-label"
-          min="0"
+          :min="0"
           :max="maxStatPoints"
           step="1"
         />
@@ -101,7 +101,7 @@
           v-model="editedHero.stats.int"
           label="Intelligence"
           color="blue-label"
-          min="0"
+          :min="0"
           :max="maxStatPoints"
           step="1"
         />
@@ -109,7 +109,7 @@
           v-model="editedHero.stats.per"
           label="Perception"
           color="purple-label"
-          min="0"
+          :min="0"
           :max="maxStatPoints"
           step="1"
         />
@@ -117,7 +117,7 @@
           v-model="editedHero.stats.con"
           label="Constitution"
           color="yellow-label"
-          min="0"
+          :min="0"
           :max="maxStatPoints"
           step="1"
         />
@@ -146,28 +146,28 @@
           v-model="editedHero.stats.buffs.str"
           label="Strength"
           color="red-label"
-          min="0"
+          :min="0"
           step="1"
         />
         <stats-row
           v-model="editedHero.stats.buffs.int"
           label="Intelligence"
           color="blue-label"
-          min="0"
+          :min="0"
           step="1"
         />
         <stats-row
           v-model="editedHero.stats.buffs.per"
           label="Perception"
           color="purple-label"
-          min="0"
+          :min="0"
           step="1"
         />
         <stats-row
           v-model="editedHero.stats.buffs.con"
           label="Constitution"
           color="yellow-label"
-          min="0"
+          :min="0"
           step="1"
         />
         <div class="form-group row">

@@ -13,7 +13,7 @@
       v-model="editedGroup.description"
       :label="$t('groupDescription')"
       input-type="textarea"
-      rows="6"
+      :rows="6"
     />
     <form-row
       v-model="editedGroup.bannedWordsAllowed"

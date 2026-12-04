@@ -45,7 +45,7 @@ export default {
   props: {
     challengeId: {
       type: String,
-      required: true,
+      default: null,
     },
   },
   computed: {

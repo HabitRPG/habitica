@@ -192,8 +192,8 @@ export default {
   },
   props: {
     date: {
-      type: Date,
-      required: true,
+      type: [Date, String],
+      default: null,
     },
     disabled: {
       type: Boolean,

@@ -105,12 +105,12 @@ export default {
       required: true,
     },
     chat: {
-      type: Object,
-      required: true,
+      type: Array,
+      default: () => [],
     },
     textbox: {
-      type: Object,
-      required: true,
+      type: HTMLElement,
+      default: null,
     },
   },
   data () {

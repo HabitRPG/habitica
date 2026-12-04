@@ -58,7 +58,7 @@ export default {
     },
     groupId: {
       type: String,
-      required: true,
+      default: null,
     },
   },
   data () {

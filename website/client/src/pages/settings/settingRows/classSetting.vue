@@ -51,8 +51,8 @@
           </div>
 
           <gem-price
-            gem-price="3"
-            icon-size="24"
+            :gem-price="3"
+            :icon-size="24"
             class="gem-price-spacing"
             :with-background="true"
           />
