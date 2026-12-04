@@ -9,7 +9,7 @@
       ref="targetUserInput"
       v-model="targetUserInputValue"
       class="mx-2"
-      :is-valid="foundUser._id"
+      :is-valid="Boolean(foundUser._id)"
       :only-show-invalid-state="foundUser._id === undefined"
 
       :hide-error-line="true"

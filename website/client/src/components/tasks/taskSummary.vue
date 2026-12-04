@@ -188,7 +188,12 @@ export default {
   components: {
     checklist,
   },
-  props: ['task'],
+  props: {
+    task: {
+      type: Object,
+      default: null,
+    },
+  },
   data () {
     return {
       expandDayString: {

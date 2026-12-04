@@ -45,7 +45,12 @@ export default {
   components: {
     TaskColumn: Column,
   },
-  props: ['challengeId'],
+  props: {
+    challengeId: {
+      type: String,
+      default: null,
+    },
+  },
   data () {
     return {
       columns: ['habit', 'daily', 'todo', 'reward'],
