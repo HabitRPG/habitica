@@ -165,7 +165,7 @@ const permissionList = [
   },
   {
     key: 'userSupport',
-    name: 'User Support & Mdoeration',
+    name: 'User Support & Moderation',
     description: 'Access admin panel and moderator actions',
   },
   {
