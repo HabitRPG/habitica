@@ -46,7 +46,7 @@ export default {
     },
     searchBy: {
       type: String,
-      required: true,
+      default: null,
     },
     sortBy: {
       type: String,

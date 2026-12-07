@@ -200,8 +200,8 @@ export default {
       required: true,
     },
     highlighted: {
-      type: Array,
-      required: true,
+      type: Object,
+      default: null,
     },
     clearButton: {
       type: Boolean,

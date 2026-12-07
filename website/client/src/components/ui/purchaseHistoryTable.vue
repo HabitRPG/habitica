@@ -65,7 +65,7 @@
             </td>
             <td>
               <div
-                :id="entry.id"
+                :id="entry._id"
                 class="amount-with-icon"
               >
                 <span
@@ -82,7 +82,7 @@
               <b-popover
                 v-if="typeof entry.currentAmount !== 'undefined'"
                 ref="popover"
-                :target="entry.id"
+                :target="entry._id"
                 triggers="hover focus click"
                 placement="bottom"
               >
@@ -178,7 +178,7 @@
             </td>
             <td>
               <div
-                :id="entry.id"
+                :id="entry._id"
                 class="amount-with-icon"
               >
                 <span
@@ -195,7 +195,7 @@
               <b-popover
                 v-if="typeof entry.currentAmount !== 'undefined'"
                 ref="popover"
-                :target="entry.id"
+                :target="entry._id"
                 triggers="hover focus click"
                 placement="bottom"
               >

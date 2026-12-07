@@ -159,7 +159,7 @@
           <div class="col-sm-9 col-form-label">
             <loading-spinner
               v-if="!groupPlans"
-              dark-color="true"
+              :dark-color="true"
             />
             <b
               v-else-if="groupPlans.length === 0"

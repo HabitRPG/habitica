@@ -126,7 +126,7 @@ export default {
   props: {
     hatchablePet: {
       type: Object,
-      required: true,
+      default: null,
     },
   },
   data () {

@@ -137,7 +137,7 @@ export default {
     },
     searchBy: {
       type: String,
-      required: true,
+      default: null,
     },
   },
   data () {

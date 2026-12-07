@@ -203,7 +203,7 @@ export default {
   props: {
     item: {
       type: Object,
-      required: true,
+      default: null,
     },
     priceType: {
       type: String,
