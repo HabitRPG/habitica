@@ -176,7 +176,7 @@ describe('POST /members/send-private-message', () => {
 
   it('allows admin to send when recipient has blocked the admin', async () => {
     userToSendMessage = await generateUser({
-      'permissions.moderator': true,
+      'permissions.userSupport': true,
     });
     const receiver = await generateUser({ 'inbox.blocks': [userToSendMessage._id] });
 
@@ -204,7 +204,7 @@ describe('POST /members/send-private-message', () => {
 
   it('allows admin to send when recipient has opted out of messaging', async () => {
     userToSendMessage = await generateUser({
-      'permissions.moderator': true,
+      'permissions.userSupport': true,
     });
     const receiver = await generateUser({ 'inbox.optOut': true });
 

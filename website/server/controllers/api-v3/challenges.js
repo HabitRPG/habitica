@@ -465,7 +465,7 @@ api.getUserChallenges = {
       $and: [],
     };
 
-    if (!user.hasPermission('moderator')) {
+    if (!user.hasPermission('userSupport')) {
       query.$and.push(
         {
           $or: [
@@ -604,7 +604,7 @@ api.getGroupChallenges = {
         || (user.challenges
         && user.challenges.findIndex(cId => cId === challenge._id) === -1);
       const isFlaggedForNonAdminUser = challenge.flagCount > 1
-        && !user.hasPermission('moderator')
+        && !user.hasPermission('userSupport')
         && nonParticipant
         && challenge.leader !== user._id;
 
@@ -662,7 +662,7 @@ api.getChallenge = {
       || (user.challenges
       && user.challenges.findIndex(cId => cId === challenge._id) === -1);
     const isFlaggedForNonAdminUser = challenge.flagCount > 1
-      && !user.hasPermission('moderator')
+      && !user.hasPermission('userSupport')
       && nonParticipant
       && challenge.leader !== user._id;
     if (isFlaggedForNonAdminUser) throw new NotFound(res.t('challengeNotFound'));
@@ -915,7 +915,7 @@ api.selectChallengeWinner = {
       || (user.challenges
       && user.challenges.findIndex(cId => cId === challenge._id) === -1);
     const isFlaggedForNonAdminUser = challenge.flagCount > 1
-      && !user.hasPermission('moderator')
+      && !user.hasPermission('userSupport')
       && nonParticipant
       && challenge.leader !== user._id;
     if (isFlaggedForNonAdminUser) throw new NotFound(res.t('challengeNotFound'));
@@ -960,7 +960,7 @@ api.cloneChallenge = {
       || (user.challenges
       && user.challenges.findIndex(cId => cId === challengeToClone._id) === -1);
     const isFlaggedForNonAdminUser = challengeToClone.flagCount > 1
-      && !user.hasPermission('moderator')
+      && !user.hasPermission('userSupport')
       && nonParticipant
       && challengeToClone.leader !== user._id;
     if (isFlaggedForNonAdminUser) throw new NotFound(res.t('challengeNotFound'));
@@ -1055,7 +1055,7 @@ api.clearFlagsChallenge = {
     const validationErrors = req.validationErrors();
     if (validationErrors) throw validationErrors;
 
-    if (!user.hasPermission('moderator')) {
+    if (!user.hasPermission('userSupport')) {
       throw new NotAuthorized(res.t('messageGroupChatAdminClearFlagCount'));
     }
 

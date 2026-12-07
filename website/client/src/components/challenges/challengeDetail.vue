@@ -525,7 +525,7 @@ export default {
     },
     // canViewFlags should allow only moderators/admins to see flags
     canViewFlags () {
-      const isModerator = this.hasPermission(this.user, 'moderator');
+      const isModerator = this.hasPermission(this.user, 'userSupport');
       if (isModerator && this.challenge.flagCount > 0) return true;
       return false;
     },

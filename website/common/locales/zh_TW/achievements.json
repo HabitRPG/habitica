@@ -171,5 +171,14 @@
     "achievementHatchedPetNotifText": "這裡有許多寵物可以收集，你一定會找到最愛的寵物。如果你餵食牠們，牠們說不定就會長大喔……",
     "achievementQuestCount0": "冒險者",
     "achievementQuestCountSingleText": "已完成 1 個副本。距離下一個成就的進度：<%= progress %>/<%= target %> 個副本已完成",
-    "achievementQuestCountMultipleText": "已完成 <%= count %> 個副本。距離下一個成就的進度：<%= progress %>/<%= target %> 個副本已完成"
+    "achievementQuestCountMultipleText": "已完成 <%= count %> 個副本。距離下一個成就的進度：<%= progress %>/<%= target %> 個副本已完成",
+    "achievementFedPetNotifText": "不同寵物愛吃的食物都不同！來試試看哪種食物能讓你的寵物長得最快。",
+    "achievementPurchasedEquipmentNotifText": "裝備可以講求實用，也可以單純追求時尚。提升角色屬性，享受各種加成效果！",
+    "achievementQuestCount5": "青銅級冒險者",
+    "achievementQuestCount10": "白銀級冒險者",
+    "achievementQuestCount25": "黃金級冒險者",
+    "achievementQuestCount50": "白金級冒險者",
+    "achievementQuestCount1": "黑鐵級冒險者",
+    "achievementQuestCount100": "至尊級冒險者",
+    "achievementQuestCountMaximumText": "此玩家已完成了<%= count %>個副本，成為了至尊級冒險者，實在令人驚嘆！"
 }

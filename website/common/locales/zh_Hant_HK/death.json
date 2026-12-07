@@ -1,1 +1,17 @@
-{}
+{
+    "lostAllHealth": "你無晒血喇！",
+    "dontDespair": "唔好灰心！",
+    "deathPenaltyDetails": "你降咗1個level、無晒所有金幣同埋失去其中1件裝備，不過你可以憑住努力去攞返佢哋返嚟！祝你好運——你得嘅。",
+    "refillHealthTryAgain": "回血，再試多次",
+    "dyingOftenTips": "呢種情況成日都發生？<%= linkOpen %>呢度有啲貼士畀你！<%= linkClose %>",
+    "losingHealthWarning": "小心呀——你俾人扣緊血！",
+    "losingHealthWarning2": "唔好俾你條血歸零呀！唔係嘅話你會降level、無晒所有金幣同埋失去其中1件裝備㗎。",
+    "toRegainHealth": "如果想回血：",
+    "lowHealthTips1": "升呢就會回滿血㗎喇！",
+    "lowHealthTips2": "喺「獎勵」欄度買枝補血藥水嚟恢復15滴血。",
+    "losingHealthQuickly": "扣血扣得太快？",
+    "lowHealthTips3": "錯過咗嘅每日任務會對你做成隔夜嘅傷害，所以因住唔好一開始就加太多樣呀！",
+    "lowHealthTips4": "如果有個每日任務係無到期日，你可以撳個鉛筆icon去熄咗佢。",
+    "goodLuck": "祝你好運！",
+    "cannotRevive": "復活唔到呀都未死"
+}
