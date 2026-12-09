@@ -236,6 +236,18 @@ describe('POST /tasks/user', () => {
     });
   });
 
+  it('errors if Daily start date is excessively far in the future', async () => {
+    await expect(user.post('/tasks/user', {
+      type: 'daily',
+      text: 'someday in the next millennium',
+      startDate: new Date('3038-02-01'),
+    })).to.eventually.be.rejected.and.eql({
+      code: 400,
+      error: 'BadRequest',
+      message: `daily validation failed`,
+    });
+  });
+
   context('sending task activity webhooks', () => {
     before(async () => {
       await server.start();
