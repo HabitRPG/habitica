@@ -1,8 +1,10 @@
 import clone from 'lodash/clone';
+import cloneDeep from 'lodash/cloneDeep';
 
 export default {
   methods: {
     async syncTask () {
+      this.editedTask = cloneDeep(this.task || {});
       if (this.groupId || this.task?.group.id) {
         const members = await this.$store.dispatch('members:getGroupMembers', {
           groupId: this.groupId || this.task?.group.id,

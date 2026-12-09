@@ -64,12 +64,15 @@ export default {
   props: {
     item: {
       type: Object,
+      default: null,
     },
     itemContentClass: {
       type: String,
+      default: null,
     },
     label: {
       type: String,
+      default: null,
     },
     emptyItem: {
       type: Boolean,
@@ -85,9 +88,11 @@ export default {
     },
     active: {
       type: Boolean,
+      default: false,
     },
     highlightBorder: {
       type: Boolean,
+      default: false,
     },
   },
   data () {
