@@ -366,14 +366,14 @@ api.clearChatFlags = {
     const validationErrors = req.validationErrors();
     if (validationErrors) throw validationErrors;
 
-    if (!user.hasPermission('moderator')) {
+    if (!user.hasPermission('userSupport')) {
       throw new NotAuthorized(res.t('messageGroupChatAdminClearFlagCount'));
     }
 
     const group = await Group.getGroup({
       user,
       groupId,
-      optionalMembership: user.hasPermission('moderator'),
+      optionalMembership: user.hasPermission('userSupport'),
     });
     if (!group) throw new NotFound(res.t('groupNotFound'));
 
@@ -491,7 +491,7 @@ api.deleteChat = {
     const message = await Chat.findOne({ _id: chatId }).select('uuid').lean().exec();
     if (!message) throw new NotFound(res.t('messageGroupChatNotFound'));
 
-    if (user._id !== message.uuid && !user.hasPermission('moderator')) {
+    if (user._id !== message.uuid && !user.hasPermission('userSupport')) {
       throw new NotAuthorized(res.t('onlyCreatorOrAdminCanDeleteChat'));
     }
     const lastClientMsg = req.query.previousMsg;

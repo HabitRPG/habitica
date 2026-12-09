@@ -1,3 +1,4 @@
+import nconf from 'nconf';
 import { find } from 'lodash';
 import {
   generateUser,
@@ -6,16 +7,24 @@ import {
   waitFor,
 } from '../../../../../helpers/api-integration/v3';
 
-describe('POST /tasks/:id/score/:direction', () => {
+describe('POST /tasks/:id/score/:direction (challenges)', () => {
   let user;
   let guild;
   let challenge;
+  let nconfStub;
 
   before(async () => {
+    nconfStub = sandbox.stub(nconf, 'get');
+    nconfStub.withArgs('BASE_URL').returns('https://example.com');
+    nconfStub.withArgs('DEBUG_ENABLED').returns(true);
     user = await generateUser();
     guild = await generateGroup(user);
     challenge = await generateChallenge(user, guild);
     await user.post(`/challenges/${challenge._id}/join`);
+  });
+
+  after(() => {
+    nconfStub.restore();
   });
 
   // Challenge tasks are copied to the members in the background,

@@ -48,4 +48,31 @@ describe('developmentMode middleware', () => {
     expect(next).to.be.calledOnce;
     expect(next.args[0]).to.be.empty;
   });
+  it('returns not found when enabled on a production URL variant', () => {
+    nconfStub.withArgs('DEBUG_ENABLED').returns('true');
+    nconfStub.withArgs('BASE_URL').returns('https://habitica.com/');
+
+    ensureDevelopmentMode(req, res, next);
+
+    expect(next.getCall(0).args[0] instanceof NotFound).to.equal(true);
+  });
+
+  it('returns not found when disabled with the string "false"', () => {
+    nconfStub.withArgs('DEBUG_ENABLED').returns('false');
+    nconfStub.withArgs('BASE_URL').returns('http://localhost:3000');
+
+    ensureDevelopmentMode(req, res, next);
+
+    expect(next.getCall(0).args[0] instanceof NotFound).to.equal(true);
+  });
+
+  it('passes when enabled with the string "true"', () => {
+    nconfStub.withArgs('DEBUG_ENABLED').returns('true');
+    nconfStub.withArgs('BASE_URL').returns('http://localhost:3000');
+
+    ensureDevelopmentMode(req, res, next);
+
+    expect(next).to.be.calledOnce;
+    expect(next.args[0]).to.be.empty;
+  });
 });

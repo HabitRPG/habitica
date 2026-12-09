@@ -1,14 +1,14 @@
 {
   "name": "habitica",
   "description": "A habit tracker app which treats your goals like a Role Playing Game.",
-  "version": "5.53.3",
+  "version": "5.55.0",
   "main": "./website/server/index.js",
   "dependencies": {
     "@babel/core": "^7.29.7",
     "@babel/preset-env": "^7.29.7",
     "@babel/register": "^7.29.7",
     "@google-cloud/trace-agent": "^7.1.2",
-    "@parse/node-apn": "^5.2.3",
+    "@parse/node-apn": "^8.2.0",
     "@slack/webhook": "^6.1.0",
     "accepts": "^1.3.8",
     "amazon-payments": "^0.2.9",
@@ -40,12 +40,11 @@
     "gulp-imagemin": "^7.1.0",
     "gulp.spritesmith": "^6.13.0",
     "habitica-markdown": "^4.1.0",
-    "heapdump": "^0.3.15",
     "helmet": "^4.6.0",
     "in-app-purchase": "github:HabitRPG/in-app-purchase",
     "ioredis": "^5.10.1",
     "js2xmlparser": "^5.0.0",
-    "jsonwebtoken": "^9.0.2",
+    "jsonwebtoken": "^9.0.3",
     "jwks-rsa": "^2.1.5",
     "lodash": "^4.17.21",
     "merge-stream": "^2.0.0",
@@ -82,8 +81,8 @@
   },
   "private": true,
   "engines": {
-    "node": "20",
-    "npm": "^10"
+    "node": "26",
+    "npm": "^11"
   },
   "scripts": {
     "lint": "eslint --ext .js --fix . && cd website/client && npm run lint",
@@ -130,6 +129,19 @@
     "monk": "^7.3.4",
     "nyc": "^18.0.0",
     "require-again": "^2.0.0",
-    "sinon-chai": "^4.0.1"
+    "sinon-chai": "^4.0.1",
+    "sinon-stub-promise": "^4.0.0"
+  },
+  "allowScripts": {
+    "bcrypt@5.1.1": true,
+    "core-js@2.6.12": true,
+    "es5-ext@0.10.62": true,
+    "farmhash@3.3.1": true,
+    "gifsicle@5.3.0": true,
+    "protobufjs@7.2.6": true,
+    "protobufjs@7.3.0": true,
+    "mozjpeg@6.0.1": true,
+    "msgpackr-extract@3.0.3": true,
+    "optipng-bin@6.0.0": true
   }
 }

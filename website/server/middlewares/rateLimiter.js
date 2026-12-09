@@ -93,14 +93,16 @@ export default function setupRateLimiter (options = {}) {
     if (!RATE_LIMITER_ENABLED) return next();
     if (LIVELINESS_PROBE_KEY && req.query.liveliness === LIVELINESS_PROBE_KEY) return next();
 
-    const userId = req.header('x-api-user');
+    let userId = req.header('x-api-user');
 
     let cost = 1;
     const url = req.path || '';
     if (url.indexOf('/user/auth/local/register') > 0) {
       cost = options.registrationCost || REGISTRATION_COST;
+      userId = null;
     } else if (url.indexOf('/user/auth/local/login') > 0) {
       cost = options.loginCost || LOGIN_COST;
+      userId = null;
     } else if (url.indexOf('/auth/verify-username') > 0) {
       cost = 1; // Verifying username might happen multiple times during typing
     } else if (!userId) {

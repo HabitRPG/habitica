@@ -29,7 +29,7 @@ export default class ProfileReporter extends ChatReporter {
     }
 
     if (flaggedUser.profile.flags && flaggedUser.profile.flags[this.user._id]
-      && !this.user.hasPermission('moderator')) {
+      && !this.user.hasPermission('userSupport')) {
       throw new BadRequest('A profile can not be flagged more than once by the same user.');
     }
 
@@ -68,7 +68,7 @@ export default class ProfileReporter extends ChatReporter {
     const { flaggedUser, comment, source } = await this.validate();
     const timestamp = await this.flagProfile(flaggedUser, comment, source);
     this.notify(flaggedUser, comment, source);
-    if (!this.user.hasPermission('moderator')) {
+    if (!this.user.hasPermission('userSupport')) {
       flaggedUser.profile.flags = {};
       flaggedUser.profile.flags[this.user._id] = {
         comment,

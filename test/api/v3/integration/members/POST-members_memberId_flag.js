@@ -59,6 +59,8 @@ describe('POST /members/:memberId/flag', () => {
     beforeEach(async () => {
       admin = await generateUser({ 'permissions.userSupport': true });
       sandbox.stub(IncomingWebhook.prototype, 'send').returns(Promise.resolve());
+      sandbox.stub(nconf, 'get').callThrough()
+        .withArgs('ENABLE_ADMIN_PANEL').returns('true');
     });
 
     afterEach(() => {
@@ -85,7 +87,7 @@ describe('POST /members/:memberId/flag', () => {
     });
 
     it('allows moderator to flag twice', async () => {
-      const moderator = await generateUser({ 'permissions.moderator': true });
+      const moderator = await generateUser({ 'permissions.userSupport': true });
       await moderator.post(`/members/${target._id}/flag`);
       await expect(moderator.post(`/members/${target._id}/flag`)).to.eventually.be.ok;
     });

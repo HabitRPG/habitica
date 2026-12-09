@@ -1040,7 +1040,7 @@ describe('Group Model', () => {
             quest: 'basilist',
           },
         }];
-        const admin = new User({ 'permissions.moderator': true });
+        const admin = new User({ 'permissions.userSupport': true });
         const toJSON = await Group.toJSONCleanChat(party, admin);
         expect(toJSON.chat.length).to.equal(1);
       });

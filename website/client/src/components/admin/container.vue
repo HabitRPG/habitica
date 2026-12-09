@@ -9,7 +9,7 @@
         {{ $t('adminPanel') }}
       </router-link>
       <router-link
-        v-if="hasPermission(user, 'groupSupport')"
+        v-if="hasPermission(user, 'userSupport')"
         class="nav-link"
         :to="{name: 'groupAdmin'}"
       >
@@ -21,6 +21,13 @@
         :to="{name: 'blockers'}"
       >
         {{ $t('siteBlockers') }}
+      </router-link>
+      <router-link
+        v-if="hasPermission(user, 'news')"
+        class="nav-link"
+        :to="{name: 'newsAdmin'}"
+      >
+        {{ $t('newsroom') }}
       </router-link>
     </secondary-menu><div class="col-12">
       <router-view />
