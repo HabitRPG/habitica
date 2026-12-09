@@ -244,7 +244,7 @@ describe('POST /tasks/user', () => {
     })).to.eventually.be.rejected.and.eql({
       code: 400,
       error: 'BadRequest',
-      message: `daily validation failed`,
+      message: 'daily validation failed',
     });
   });
 
