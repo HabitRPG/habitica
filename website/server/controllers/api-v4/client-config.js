@@ -83,7 +83,10 @@ api.retrieveClientConfig = {
       res.set('Cache-Control', 'private, no-cache');
     }
 
-    const { config, version } = await getClientConfig(platform, user);
+    const channel = req.headers['x-client-channel'];
+    res.vary('x-client-channel');
+
+    const { config, version } = await getClientConfig(platform, user, { channel });
     res.respond(200, config, undefined, { includeUserData: false, clientConfigV: version });
   },
 };

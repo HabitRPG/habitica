@@ -143,13 +143,15 @@ export function getTargetingUserFields () {
   return cache ? [...cache.userFields] : ['_id'];
 }
 
-export async function getClientConfig (platform, user) {
+export async function getClientConfig (platform, user, context = {}) {
   await loadClientConfig();
   const {
     options, segments, resolved, version,
   } = cache;
 
-  const matched = user ? segments.filter(segment => segment.test(user)).map(s => s.id) : [];
+  const matched = user
+    ? segments.filter(segment => segment.test(user, context)).map(s => s.id)
+    : [];
   const cacheKey = `${platform}|${matched.join(',')}`;
 
   let config = resolved.get(cacheKey);

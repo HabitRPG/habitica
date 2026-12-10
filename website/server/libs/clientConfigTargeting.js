@@ -2,7 +2,7 @@ import { model as User } from '../models/user';
 
 // Allow-list of user attributes segments can target.
 // `fields` are the user paths that must be loaded to evaluate the attribute,
-// `get` receives a lean user object.
+// `get` receives a lean user object and the request context ({ channel }).
 export const ATTRIBUTES = {
   level: {
     name: 'Level',
@@ -39,6 +39,12 @@ export const ATTRIBUTES = {
     type: 'boolean',
     fields: ['party._id'],
     get: user => Boolean(user.party && user.party._id),
+  },
+  buildChannel: {
+    name: 'Build channel',
+    type: 'string',
+    fields: [],
+    get: (user, context) => ((context && context.channel) || 'production').toLowerCase(),
   },
 };
 
@@ -98,10 +104,10 @@ export function compileSegment (segment) {
     if (!isValidCondition(condition)) return () => false;
     const { get } = ATTRIBUTES[condition.attribute];
     const compare = COMPARATORS[condition.operator];
-    return user => compare(get(user), condition.value);
+    return (user, context) => compare(get(user, context), condition.value);
   });
 
-  return user => tests.every(test => test(user));
+  return (user, context) => tests.every(test => test(user, context));
 }
 
 export function getSegmentUserFields (segment) {

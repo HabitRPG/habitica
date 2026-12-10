@@ -129,6 +129,26 @@ describe('clientConfigTargeting', () => {
       });
       expect(test(user)).to.be.false;
     });
+
+    it('matches the build channel from the request context', () => {
+      const test = compileSegment({
+        _id: 'segment',
+        conditions: [{ attribute: 'buildChannel', operator: 'in', value: ['staff', 'alpha'] }],
+      });
+      expect(test(user, { channel: 'alpha' })).to.be.true;
+      expect(test(user, { channel: 'beta' })).to.be.false;
+      expect(test(user, { channel: 'Alpha' })).to.be.true;
+      expect(test(user, { channel: 'STAFF' })).to.be.true;
+    });
+
+    it('treats a missing build channel as production', () => {
+      const test = compileSegment({
+        _id: 'segment',
+        conditions: [{ attribute: 'buildChannel', operator: 'eq', value: 'production' }],
+      });
+      expect(test(user)).to.be.true;
+      expect(test(user, {})).to.be.true;
+    });
   });
 
   describe('getSegmentUserFields', () => {
