@@ -1,4 +1,3 @@
-import clone from 'lodash/clone';
 import cloneDeep from 'lodash/cloneDeep';
 
 export default {
