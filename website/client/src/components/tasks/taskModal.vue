@@ -185,7 +185,7 @@
                 placeholder="Enter a Value"
                 step="1"
                 min="0"
-                @blur="validateValue('taskValue')"
+                @blur="validateValue('editedTask.value')"
               >
             </div>
           </div>
@@ -1387,7 +1387,6 @@ export default {
         secondLink: '<a href="/static/privacy" target="_blank" rel="noopener noreferrer">',
         linkClose: '</a>',
       },
-      taskValue: 0,
       editedTask: cloneDeep(this.task || {}),
     };
   },
@@ -1651,8 +1650,7 @@ export default {
       if (this.newChecklistItem) this.addChecklistItem();
 
       if (this.editedTask.type === 'reward') {
-        this.validateValue('taskValue');
-        this.editedTask.value = this.taskValue;
+        this.validateValue('editedTask.value');
       }
 
       if (this.purpose === 'create') {
