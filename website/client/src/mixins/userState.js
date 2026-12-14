@@ -9,9 +9,11 @@ export const userCustomStateMixin = fieldname => {
     },
     methods: {
       hasPermission (user, permission) {
+        if (!user || !permission) {
+          return false;
+        }
         return Boolean((user.permissions
-          && (user.permissions[permission] || user.permissions.fullAccess))
-          || (user.contributor && user.contributor.admin));
+          && (user.permissions[permission] || user.permissions.fullAccess)));
       },
     },
   };

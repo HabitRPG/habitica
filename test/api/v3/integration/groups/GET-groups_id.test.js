@@ -290,7 +290,7 @@ describe('GET /groups/:id', () => {
 
       beforeEach(async () => {
         [admin] = members;
-        await admin.updateOne({ permissions: { moderator: true } });
+        await admin.updateOne({ permissions: { userSupport: true } });
       });
 
       it('includes all messages', async () => {

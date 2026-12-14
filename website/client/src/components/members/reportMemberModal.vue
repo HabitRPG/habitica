@@ -2,7 +2,7 @@
   <b-modal
     id="report-profile"
     :title="$t('reportPlayer')"
-    :hide-footer="!hasPermission(user, 'moderator')"
+    :hide-footer="!hasPermission(user, 'userSupport')"
     size="md"
   >
     <div slot="modal-header">

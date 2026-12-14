@@ -62,7 +62,7 @@
       </div>
     </div>
     <div
-      v-if="hasPermission(user, 'moderator')"
+      v-if="hasPermission(user, 'userSupport')"
       class="reset-flag-count d-flex justify-content-center align-items-middle"
       @click="clearFlagCount()"
     >

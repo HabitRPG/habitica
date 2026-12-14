@@ -165,5 +165,20 @@
     "achievementRodentRulerModalText": "¡Has coleccionado todas las mascotas roedores!",
     "achievementCats": "Arreador de gatos",
     "achievementCatsText": "¡Ha incubado todos los colores estándar de las mascotas felinas: Guepardo, León, Dientes de sable y Tigre!",
-    "achievementCatsModalText": "¡Has coleccionado todas las mascotas felinas!"
+    "achievementCatsModalText": "¡Has coleccionado todas las mascotas felinas!",
+    "achievementCreatedTaskNotifText": "¡Seguí así! Si necesitás ayuda para organizar tus tareas, probá pensar en qué te gustaría hacer en un momento específico del día.",
+    "achievementCompletedTaskNotifText": "Una tarea puede ser un Hábito, una Tarea Diaria o una Tarea Pendiente. ¡Seguí completándolas para obtener todo tipo de recompensas!",
+    "achievementHatchedPetNotifText": "¡Hay tantas mascotas para coleccionar que seguro vas a encontrar tu favorita! Si las alimentás, puede que incluso crezcan…",
+    "achievementFedPetNotifText": "¡Cada mascota tiene una comida favorita! Experimentá para descubrir qué alimento la hace crecer más rápido.",
+    "achievementPurchasedEquipmentNotifText": "El equipamiento puede ser práctico o simplemente estar a la moda. ¡Mejorá tus estadísticas para que tu avatar obtenga todo tipo de beneficios!",
+    "achievementQuestCount0": "Aventurero",
+    "achievementQuestCount1": "Aventurero de Hierro",
+    "achievementQuestCount5": "Aventurero de Bronce",
+    "achievementQuestCount10": "Aventurero de Plata",
+    "achievementQuestCount25": "Aventurero de Oro",
+    "achievementQuestCount50": "Aventurero de Platino",
+    "achievementQuestCount100": "Aventurero Definitivo",
+    "achievementQuestCountSingleText": "Completaste 1 Misión. Progreso hacia el próximo logro: <%= progress %>/<%= target %> Misiones completadas",
+    "achievementQuestCountMultipleText": "Completaste <%= count %> Misiones. Progreso hacia el próximo logro: <%= progress %>/<%= target %> Misiones completadas",
+    "achievementQuestCountMaximumText": "¡Este jugador completó <%= count %> Misiones para convertirse en el Aventurero Definitivo! ¡Realmente impresionante!"
 }

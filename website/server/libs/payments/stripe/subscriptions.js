@@ -18,7 +18,7 @@ import {
   NotFound,
 } from '../../errors';
 
-export async function checkSubData (sub, isGroup = false, coupon) {
+export async function checkSubData (sub, isGroup, coupon) {
   if (!sub || !sub.canSubscribe) throw new BadRequest(shared.i18n.t('missingSubscriptionCode'));
   if (
     (sub.target === 'group' && !isGroup)
@@ -44,8 +44,6 @@ export async function getSubscriptionPaymentDetails (user) {
   const lastPayment = paymentIntents.data.length > 0
     ? paymentIntents.data[0]
     : null;
-  console.log(paymentIntents.data);
-  console.log(customer);
   return {
     customerId: customer.id,
     originalPurchaseDate: new Date(Number(customer.created) * 1000),

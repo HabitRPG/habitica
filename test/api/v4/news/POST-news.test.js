@@ -1,7 +1,7 @@
 import moment from 'moment';
+import nconf from 'nconf';
 import {
   generateUser,
-  sleep,
 } from '../../../helpers/api-integration/v4';
 import { model as NewsPost } from '../../../../website/server/models/newsPost';
 
@@ -18,6 +18,24 @@ describe('POST /news', () => {
     user = await generateUser({
       'permissions.news': true,
     });
+  });
+
+  let nconfStub;
+
+  beforeEach(() => {
+    nconfStub = sandbox.stub(nconf, 'get').callThrough();
+    nconfStub.withArgs('ENABLE_ADMIN_PANEL').returns('true');
+  });
+
+  afterEach(() => {
+    nconfStub.restore();
+  });
+
+  it('is not available when the admin panel is disabled', async () => {
+    nconfStub.withArgs('ENABLE_ADMIN_PANEL').returns('false');
+
+    await expect(user.post('/news', newsPost))
+      .to.eventually.be.rejected.and.have.property('code', 404);
   });
 
   it('disallows access to non-admins', async () => {
@@ -56,21 +74,18 @@ describe('POST /news', () => {
     it('new post is published and the most recent one', async () => {
       newsPost.publishDate = new Date();
       const newPost = await user.post('/news', newsPost);
-      await sleep(0.05);
       expect(NewsPost.lastNewsPost()._id).to.equal(newPost._id);
     });
 
     it('new post is not published', async () => {
       newsPost.published = false;
       const newPost = await user.post('/news', newsPost);
-      await sleep(0.05);
       expect(NewsPost.lastNewsPost()._id).to.not.equal(newPost._id);
     });
 
     it('new post is published but in the future', async () => {
       newsPost.publishDate = moment().add({ days: 1 }).toDate();
       const newPost = await user.post('/news', newsPost);
-      await sleep(0.05);
       expect(NewsPost.lastNewsPost()._id).to.not.equal(newPost._id);
     });
 
@@ -78,7 +93,6 @@ describe('POST /news', () => {
       const oldPost = await user.post('/news', newsPost);
       newsPost.publishDate = moment().subtract({ days: 1 }).toDate();
       await user.post('/news', newsPost);
-      await sleep(0.05);
       expect(NewsPost.lastNewsPost()._id).to.equal(oldPost._id);
     });
   });

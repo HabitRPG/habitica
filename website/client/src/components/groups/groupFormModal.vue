@@ -11,8 +11,8 @@
           <strong v-once>{{ $t('name') }} *</strong>
         </label>
         <input
-          class="form-control"
           v-model="workingGroup.name"
+          class="form-control"
           type="text"
           :placeholder="isParty ? $t('newPartyPlaceholder') : $t('newGuildPlaceholder')"
         >
@@ -458,7 +458,7 @@ export default {
       return this.workingGroup.type === 'party';
     },
     isAdmin () {
-      return Boolean(this.hasPermission(this.user, 'moderator'));
+      return Boolean(this.hasPermission(this.user, 'userSupport'));
     },
   },
   watch: {

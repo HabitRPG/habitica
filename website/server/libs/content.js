@@ -17,6 +17,7 @@ const MOBILE_FILTER = ['achievements', 'questSeriesAchievements', 'animalColorAc
 
 export const ANDROID_FILTER = [...MOBILE_FILTER, 'appearances.background'].join(',');
 export const IOS_FILTER = [...MOBILE_FILTER, 'backgrounds'].join(',');
+export const V4_FILTER = 'userDefaults,tasksByCategory,userDefaultsMobile';
 
 function getDay (date) {
   if (date === undefined) {
@@ -113,6 +114,12 @@ export function buildFilterObject (filter) {
   return filterObj;
 }
 
+// Forget which content has been cached, used in tests
+export function clearCachedHashes () {
+  CACHED_HASHES = [];
+  CACHED_DATE = null;
+}
+
 export function serveContent (res, language, filter, isProd) {
   // Build usable filter object
   const filterObj = buildFilterObject(filter);
@@ -129,7 +136,6 @@ export function serveContent (res, language, filter, isProd) {
       // Content is already cached, so just send it.
       res.sendFile(`${CONTENT_CACHE_PATH}${cachedName}.json`);
     } else {
-      console.log(`Caching content for language ${language} with filter ${filter}`);
       // Content is not cached, so cache it and send it.
       res.set({
         'Content-Type': 'application/json',

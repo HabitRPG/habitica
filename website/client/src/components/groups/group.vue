@@ -353,7 +353,16 @@ export default {
     markdown: markdownDirective,
   },
   mixins: [groupUtilities, styleHelper, userStateMixin],
-  props: ['groupId'],
+  beforeRouteUpdate (to, from, next) {
+    this.$set(this, 'searchId', to.params.groupId);
+    next();
+  },
+  props: {
+    groupId: {
+      type: String,
+      default: null,
+    },
+  },
   data () {
     return {
       searchId: '',
@@ -394,7 +403,7 @@ export default {
       return this.user._id === this.group.leader._id;
     },
     isAdmin () {
-      return Boolean(this.hasPermission(this.user, 'moderator'));
+      return Boolean(this.hasPermission(this.user, 'userSupport'));
     },
     isMember () {
       return this.isMemberOfGroup(this.user, this.group);
@@ -429,10 +438,6 @@ export default {
   },
   beforeDestroy () {
     this.$root.$off('updatedGroup', this.onGroupUpdate);
-  },
-  beforeRouteUpdate (to, from, next) {
-    this.$set(this, 'searchId', to.params.groupId);
-    next();
   },
   methods: {
     acceptCommunityGuidelines () {

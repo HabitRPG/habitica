@@ -1,22 +1,42 @@
+import nconf from 'nconf';
 import { find } from 'lodash';
 import {
   generateUser,
   generateGroup,
   generateChallenge,
-  sleep,
+  waitFor,
 } from '../../../../../helpers/api-integration/v3';
 
-describe('POST /tasks/:id/score/:direction', () => {
+describe('POST /tasks/:id/score/:direction (challenges)', () => {
   let user;
   let guild;
   let challenge;
+  let nconfStub;
 
   before(async () => {
+    nconfStub = sandbox.stub(nconf, 'get');
+    nconfStub.withArgs('BASE_URL').returns('https://example.com');
+    nconfStub.withArgs('DEBUG_ENABLED').returns(true);
     user = await generateUser();
     guild = await generateGroup(user);
     challenge = await generateChallenge(user, guild);
     await user.post(`/challenges/${challenge._id}/join`);
   });
+
+  after(() => {
+    nconfStub.restore();
+  });
+
+  // Challenge tasks are copied to the members in the background,
+  // waits for the user's copy and returns it
+  function waitForUserCopy (challengeTask) {
+    return waitFor(async () => {
+      const userTasks = await user.get('/tasks/user');
+      const userTask = find(userTasks, task => task.challenge.taskId === challengeTask._id);
+      expect(userTask).to.exist;
+      return userTask;
+    });
+  }
 
   context('habits', () => {
     let habit;
@@ -28,9 +48,7 @@ describe('POST /tasks/:id/score/:direction', () => {
         text: 'test habit',
         type: 'habit',
       });
-      await sleep(1);
-      const updatedUser = await user.get('/user');
-      usersChallengeTaskId = updatedUser.tasksOrder.habits[0]; // eslint-disable-line prefer-destructuring, max-len
+      usersChallengeTaskId = (await waitForUserCopy(habit))._id;
     });
 
     it('scores and adds history', async () => {
@@ -66,9 +84,7 @@ describe('POST /tasks/:id/score/:direction', () => {
         text: 'test daily',
         type: 'daily',
       });
-      await sleep(1);
-      const updatedUser = await user.get('/user');
-      usersChallengeTaskId = updatedUser.tasksOrder.dailys[0]; // eslint-disable-line prefer-destructuring, max-len
+      usersChallengeTaskId = (await waitForUserCopy(daily))._id;
     });
 
     it('it scores and adds history', async () => {
@@ -110,9 +126,7 @@ describe('POST /tasks/:id/score/:direction', () => {
         text: 'test todo',
         type: 'todo',
       });
-      await sleep(1);
-      const updatedUser = await user.get('/user');
-      usersChallengeTaskId = updatedUser.tasksOrder.todos[0]; // eslint-disable-line prefer-destructuring, max-len
+      usersChallengeTaskId = (await waitForUserCopy(todo))._id;
     });
 
     it('scores but does not add history', async () => {
@@ -135,7 +149,7 @@ describe('POST /tasks/:id/score/:direction', () => {
         text: 'test reward',
         type: 'reward',
       });
-      await sleep(1);
+      await waitForUserCopy(reward);
       const updatedUser = await user.get('/user');
       usersChallengeTaskId = updatedUser.tasksOrder.todos[0]; // eslint-disable-line prefer-destructuring, max-len
     });

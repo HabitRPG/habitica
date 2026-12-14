@@ -139,7 +139,6 @@
           :paypal-fn="() => openPaypal({
             url: paypalCheckoutLink, type: 'gems', gemsBlock: selectedGemsBlock
           })"
-          :amazon-data="{type: 'single', gemsBlock: selectedGemsBlock}"
         />
         <div
           v-if="eventInfo?.gemsPromo"
@@ -152,6 +151,7 @@
             {{ $t('gemSaleHow', {
               eventStartMonth: eventInfo.startMonth,
               eventStartOrdinal: eventInfo.startOrdinal,
+              eventEndMonth: eventInfo.endMonth,
               eventEndOrdinal: eventInfo.endOrdinal,
             }) }}
           </small>

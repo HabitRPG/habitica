@@ -29,7 +29,7 @@ describe('POST /groups/:id/chat/:id/clearflags', () => {
     author = groupLeader;
     [nonAdmin, admin] = members;
     await nonAdmin.updateOne({ 'auth.timestamps.created': moment().subtract(USER_AGE_FOR_FLAGGING + 1, 'days').toDate() });
-    await admin.updateOne({ 'permissions.moderator': true });
+    await admin.updateOne({ 'permissions.userSupport': true });
 
     message = await author.post(`/groups/${groupWithChat._id}/chat`, { message: 'Some message' });
     message = message.message;

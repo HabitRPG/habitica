@@ -574,6 +574,21 @@ const armor = {
     con: 7,
     set: 'kendo',
   },
+  secretsCloak: {
+    int: 5,
+    per: 5,
+    set: 'secrets',
+  },
+  pearlyWizardRobe: {
+    con: 5,
+    set: 'pearlyWizard',
+  },
+  pinkPartyDress: {
+    con: 7,
+    per: 7,
+    str: 7,
+    set: 'pinkPartyDress',
+  },
 };
 
 const back = {
@@ -664,6 +679,23 @@ const eyewear = {
   roseColoredGlasses: {
     per: 8,
     set: 'optimistSet',
+  },
+  secretsShades: {
+    int: 5,
+    per: 5,
+    set: 'secrets',
+  },
+  blackWizardsBeard: {
+    int: 12,
+    set: 'wizardsBeard',
+  },
+  greyWizardsBeard: {
+    int: 12,
+    set: 'wizardsBeard',
+  },
+  whiteWizardsBeard: {
+    int: 12,
+    set: 'wizardsBeard',
   },
 };
 
@@ -1185,6 +1217,21 @@ const head = {
     per: 7,
     set: 'kendo',
   },
+  secretsHood: {
+    int: 5,
+    per: 5,
+    set: 'secrets',
+  },
+  pearlyWizardHat: {
+    per: 5,
+    set: 'pearlyWizard',
+  },
+  pinkHairbow: {
+    con: 5,
+    per: 5,
+    str: 5,
+    set: 'pinkPartyDress',
+  },
 };
 
 const shield = {
@@ -1587,6 +1634,14 @@ const shield = {
   gardenHose: {
     per: 8,
     set: 'gardener2',
+  },
+  shieldOfHonor: {
+    con: 9,
+    set: 'knightOfHonor',
+  },
+  leafPile: {
+    con: 11,
+    set: 'leafPile',
   },
 };
 
@@ -2140,6 +2195,10 @@ const weapon = {
   gardenRake: {
     con: 8,
     set: 'gardener2',
+  },
+  hammerOfHonor: {
+    str: 9,
+    set: 'knightOfHonor',
   },
 };
 

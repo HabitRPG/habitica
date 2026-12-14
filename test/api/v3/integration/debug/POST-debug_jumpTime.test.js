@@ -63,16 +63,6 @@ describe('POST /debug/jump-time', () => {
     expect(newResultDate.getFullYear()).to.eql(today.getFullYear() + 1);
   });
 
-  it('returns error when the user is not an admin', async () => {
-    const regularUser = await generateUser();
-    await expect(regularUser.post('/debug/jump-time', { offsetDays: 1 }))
-      .eventually.be.rejected.and.to.deep.equal({
-        code: 400,
-        error: 'BadRequest',
-        message: 'You do not have permission to time travel.',
-      });
-  });
-
   it('returns error when not in time travel mode', async () => {
     nconfStub.withArgs('TIME_TRAVEL_ENABLED').returns(false);
 

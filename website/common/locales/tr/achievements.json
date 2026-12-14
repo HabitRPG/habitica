@@ -165,5 +165,19 @@
     "achievementCatsText": "Tüm standart renklerdeki kedi evcil hayvanlarını yumurtadan çıkardı: Çita, Aslan, Kılıç Dişli Kaplan ve Kaplan!",
     "achievementBonelessBossText": "Tüm standart renklerde omurgasız evcil hayvanları yumurtadan çıkardı: Böcek, Kelebek, Mürekkep Balığı, Deniz Tavşanı, Ahtapot, Salyangoz ve Örümcek!",
     "achievementDuneBuddy": "Kum Dostu",
-    "achievementDuneBuddyText": "Tüm standart çöl sakinleri renklerini yumurtadan çıkardı: Armadillo, Kaktüs, Tilki, Kurbağa, Yılan ve Örümcek!"
+    "achievementDuneBuddyText": "Tüm standart çöl sakinleri renklerini yumurtadan çıkardı: Armadillo, Kaktüs, Tilki, Kurbağa, Yılan ve Örümcek!",
+    "achievementCreatedTaskNotifText": "Böyle devam et! Eğer görevleri planlamakta yardıma ihtiyacın varsa, günün spesifik zamanlarında ne yapmak istediğini düşün.",
+    "achievementCompletedTaskNotifText": "Bir görev, bir Alışkanlık, Günlük yada Yapılacak iş olabilir. Her çeşit ödüllerden almak için tamamlamaya devam et!",
+    "achievementHatchedPetNotifText": "Toplamak için çok fazla Evcil Hayvan var, favorini bulacaksın. Eğer onları beslersen, büyüyebilirler…",
+    "achievementFedPetNotifText": "Her Evcil Hayvanın sevdiği spesifik yemi vardır! Hangisinin Evcil Hayvanını daha hızlı büyüyeceğini bulmak için dene.",
+    "achievementQuestCount0": "Görevci",
+    "achievementQuestCount1": "Demir Görevci",
+    "achievementQuestCount5": "Bronz Görevci",
+    "achievementQuestCount10": "Gümüş Görevci",
+    "achievementQuestCount25": "Altın Görevci",
+    "achievementQuestCount50": "Platin Görevci",
+    "achievementQuestCount100": "Muhteşem Görevci",
+    "achievementQuestCountSingleText": "1 Görev tamamladı. Sonraki başarım için: <%= progress %>/<%= target %> Görev tamamlandı",
+    "achievementQuestCountMultipleText": "<%= count %> Görev tamamladı. Sonraki başarım için: <%= progress %>/<%= target %> Görev tamamlandı",
+    "achievementQuestCountMaximumText": "Bu oyuncu Muhteşem Görevci olmak için <%= count %> görev tamamladı, gerçekten muhteşem!"
 }

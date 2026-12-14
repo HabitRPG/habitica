@@ -1,7 +1,6 @@
 import { v4 as generateUUID } from 'uuid';
 import {
   generateUser,
-  sleep,
   translate as t,
   server,
 } from '../../../../helpers/api-integration/v3';
@@ -237,6 +236,18 @@ describe('POST /tasks/user', () => {
     });
   });
 
+  it('errors if Daily start date is excessively far in the future', async () => {
+    await expect(user.post('/tasks/user', {
+      type: 'daily',
+      text: 'someday in the next millennium',
+      startDate: new Date('3038-02-01'),
+    })).to.eventually.be.rejected.and.eql({
+      code: 400,
+      error: 'BadRequest',
+      message: 'daily validation failed',
+    });
+  });
+
   context('sending task activity webhooks', () => {
     before(async () => {
       await server.start();
@@ -263,7 +274,7 @@ describe('POST /tasks/user', () => {
         type: 'habit',
       });
 
-      await sleep();
+      await server.waitForWebhookData(uuid);
 
       const body = server.getWebhookData(uuid);
 
@@ -290,7 +301,7 @@ describe('POST /tasks/user', () => {
         type: 'todo',
       }]);
 
-      await sleep();
+      await server.waitForWebhookData(uuid, { count: 2 });
 
       const taskBodies = [
         server.getWebhookData(uuid),

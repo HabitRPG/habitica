@@ -167,13 +167,31 @@ export default {
   },
   mixins: [userStateMixin],
   props: {
-    chat: {},
-    groupType: {},
-    groupId: {},
-    groupName: {},
+    chat: {
+      type: Array,
+      default: () => [],
+    },
+    groupType: {
+      type: String,
+      default: null,
+    },
+    groupId: {
+      type: String,
+      default: null,
+    },
+    groupName: {
+      type: String,
+      default: null,
+    },
 
-    isLoading: Boolean,
-    canLoadMore: Boolean,
+    isLoading: {
+      type: Boolean,
+      required: false,
+    },
+    canLoadMore: {
+      type: Boolean,
+      required: false,
+    },
   },
   data () {
     return {
@@ -218,7 +236,7 @@ export default {
     canViewFlag (message) {
       if (message.uuid === this.user._id) return true;
       if (!message.flagCount || message.flagCount < 2) return true;
-      return this.hasPermission(this.user, 'moderator');
+      return this.hasPermission(this.user, 'userSupport');
     },
     loadProfileCache: debounce(function loadProfileCache (screenPosition) {
       this._loadProfileCache(screenPosition);

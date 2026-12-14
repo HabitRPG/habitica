@@ -460,12 +460,12 @@ api.updateGroup = {
 
     const validationErrors = req.validationErrors();
     if (validationErrors) throw validationErrors;
-    const optionalMembership = Boolean(user.hasPermission('moderator'));
+    const optionalMembership = Boolean(user.hasPermission('userSupport'));
     const group = await Group.getGroup({ user, groupId: req.params.groupId, optionalMembership });
 
     if (!group) throw new NotFound(res.t('groupNotFound'));
 
-    if (user.hasPermission('moderator')) {
+    if (user.hasPermission('userSupport')) {
       if (req.body.bannedWordsAllowed === true) {
         group.bannedWordsAllowed = true;
       } else {
@@ -474,7 +474,7 @@ api.updateGroup = {
     }
 
     if (group.leader !== user._id && group.type === 'party') throw new NotAuthorized(res.t('messageGroupOnlyLeaderCanUpdate'));
-    else if (group.leader !== user._id && !user.hasPermission('moderator')) throw new NotAuthorized(res.t('messageGroupOnlyLeaderCanUpdate'));
+    else if (group.leader !== user._id && !user.hasPermission('userSupport')) throw new NotAuthorized(res.t('messageGroupOnlyLeaderCanUpdate'));
 
     if (req.body.leader && req.body.leader !== user._id && group.hasNotCancelled()) {
       throw new NotAuthorized(res.t('cannotChangeLeaderWithActiveGroupPlan'));
@@ -866,7 +866,7 @@ api.removeGroupMember = {
 
     const validationErrors = req.validationErrors();
     if (validationErrors) throw validationErrors;
-    const optionalMembership = Boolean(user.hasPermission('moderator'));
+    const optionalMembership = Boolean(user.hasPermission('userSupport'));
     const group = await Group.getGroup({
       user, groupId: req.params.groupId, optionalMembership, fields: '-chat',
     }); // Do not fetch chat
@@ -876,9 +876,9 @@ api.removeGroupMember = {
     const uuid = req.params.memberId;
 
     if (group.leader !== user._id && group.type === 'party') throw new NotAuthorized(res.t('onlyLeaderCanRemoveMember'));
-    if (group.leader !== user._id && !user.hasPermission('moderator')) throw new NotAuthorized(res.t('onlyLeaderCanRemoveMember'));
+    if (group.leader !== user._id && !user.hasPermission('userSupport')) throw new NotAuthorized(res.t('onlyLeaderCanRemoveMember'));
 
-    if (group.leader === uuid && user.hasPermission('moderator')) throw new NotAuthorized(res.t('cannotRemoveCurrentLeader'));
+    if (group.leader === uuid && user.hasPermission('userSupport')) throw new NotAuthorized(res.t('cannotRemoveCurrentLeader'));
 
     if (user._id === uuid) throw new NotAuthorized(res.t('memberCannotRemoveYourself'));
 
@@ -1317,6 +1317,8 @@ api.getLookingForParty = {
 
     const seekers = await User
       .find({
+        'auth.blocked': { $ne: true },
+        'flags.chatRevoked': { $ne: true },
         'party.seeking': { $exists: true },
         'invitations.party.id': { $exists: false },
         'auth.timestamps.loggedin': {
@@ -1324,12 +1326,13 @@ api.getLookingForParty = {
         },
       })
       // eslint-disable-next-line no-multi-str
-      .select('_id auth.blocked auth.local.username auth.timestamps backer contributor.level \
-        flags.chatRevoked flags.classSelected inbox.blocks invitations.party items.gear.costume \
+      .select('_id auth.local.username auth.timestamps backer contributor.level \
+        flags.classSelected inbox.blocks invitations.party items.gear.costume \
         items.gear.equipped loginIncentives party._id preferences.background preferences.chair \
         preferences.costume preferences.hair preferences.shirt preferences.size preferences.skin \
         preferences.language profile.name stats.buffs stats.class stats.lvl')
       .sort('-auth.timestamps.loggedin')
+      .lean()
       .exec();
 
     const filteredSeekers = seekers.filter(seeker => {

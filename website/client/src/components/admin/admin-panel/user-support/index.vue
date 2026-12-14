@@ -47,6 +47,7 @@
 
         <party-and-quest
           v-if="adminHasPrivForParty"
+          :hero="hero"
           :user-id="hero._id"
           :username="hero.auth.local.username"
           :user-has-party="hasParty"
@@ -90,6 +91,10 @@
         <user-history
           :hero="hero"
           :reset-counter="resetCounter"
+        />
+
+        <user-data-export
+          :user-id="hero._id"
         />
 
         <contributor-details
@@ -196,6 +201,7 @@ import AvatarAndDrops from './avatarAndDrops';
 import PrivilegesAndGems from './privilegesAndGems';
 import ContributorDetails from './contributorDetails';
 import Transactions from './transactions';
+import UserDataExport from './userDataExport';
 import SubscriptionAndPerks from './subscriptionAndPerks';
 import CustomizationsOwned from './customizationsOwned.vue';
 import Achievements from './achievements.vue';
@@ -218,6 +224,7 @@ export default {
     UserHistory,
     Stats,
     SubscriptionAndPerks,
+    UserDataExport,
     UserProfile,
     Achievements,
   },
@@ -306,6 +313,7 @@ export default {
     },
     confirmDeleteHero () {
       if (this.hero._id === this.user._id) {
+        // eslint-disable-next-line no-alert
         window.alert('You cannot delete your own account.');
         return;
       }
@@ -320,6 +328,7 @@ export default {
         this.$root.$emit('bv::hide::modal', 'delete-member-modal');
         this.$router.push({ name: 'adminPanel' });
       }).catch(err => {
+        // eslint-disable-next-line no-alert
         window.alert(err);
       });
     },

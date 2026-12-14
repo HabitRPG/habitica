@@ -165,5 +165,20 @@
     "achievementCats": "Pengembala Kucing",
     "achievementCatsText": "Telah menetaskan semua warna standar peliharaan kucing: Cheetah, Singa, Sabretooth, dan Harimau!",
     "achievementCatsModalText": "Kamu telah mengumpulkan semua peliharaan kucing!",
-    "achievementDuneBuddyText": "Telah menetaskan semua warna standar hewan peliharaan gurun: Armadilo, Kaktus, Rubah, Katak, Ular, dan Laba-Laba!"
+    "achievementDuneBuddyText": "Telah menetaskan semua warna standar hewan peliharaan gurun: Armadilo, Kaktus, Rubah, Katak, Ular, dan Laba-Laba!",
+    "achievementCreatedTaskNotifText": "Teruslah bersemangat! Jika kamu membutuhkan bantuan dalam merencanakan tugas, cobalah memikirkan apa yang ingin kamu lakukan pada waktu tertentu dalam sehari.",
+    "achievementCompletedTaskNotifText": "Suatu tugas dapat berupa Kebiasaan, Tugas Harian, atau Daftar Tugas. Terus selesaikan tugas-tugas tersebut untuk menerima semua macam hadiah!",
+    "achievementHatchedPetNotifText": "Ada begitu banyak Hewan Peliharaan yang bisa dikoleksi, pasti kamu punya favorit. Jika kamu memberi mereka makan, mereka mungkin akan tumbuh…",
+    "achievementFedPetNotifText": "Setiap hewan peliharaan memiliki makanan spesifik yang mereka sukai! Bereksperimenlah untuk mengetahui makanan mana yang akan membuat hewan peliharaan kamu tumbuh paling cepat.",
+    "achievementPurchasedEquipmentNotifText": "Perlengkapan bisa bersifat praktis atau sekadar modis. Tingkatkan statistikmu untuk mendapatkan berbagai macam manfaat bagi avatarmu!",
+    "achievementQuestCount0": "Pencari",
+    "achievementQuestCount1": "Pencari Besi",
+    "achievementQuestCount5": "Pencari Perunggu",
+    "achievementQuestCount10": "Pencari Perak",
+    "achievementQuestCount25": "Pencari Emas",
+    "achievementQuestCount50": "Pencari Platinum",
+    "achievementQuestCount100": "Pencari Utama",
+    "achievementQuestCountSingleText": "1 Misi telah diselesaikan. Kemajuan menuju pencapaian berikutnya: <%= kemajuan %>/<%= target %> Misi yang diselesaikan",
+    "achievementQuestCountMultipleText": "Quest yang telah diselesaikan: <%= count %> Quest. Kemajuan menuju pencapaian berikutnya: <%= progress %>/<%= target %> Quest yang telah diselesaikan",
+    "achievementQuestCountMaximumText": "Pemain ini telah menyelesaikan <%= count %> Misi untuk menjadi Pencari Misi Terhebat, sungguh luar biasa!"
 }

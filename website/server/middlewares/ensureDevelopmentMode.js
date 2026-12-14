@@ -4,7 +4,9 @@ import {
 } from '../libs/errors';
 
 export default function ensureDevelopmentMode (req, res, next) {
-  if (nconf.get('DEBUG_ENABLED') && nconf.get('BASE_URL') !== 'https://habitica.com') {
+  const enabled = String(nconf.get('DEBUG_ENABLED')) === 'true';
+  const isProduction = String(nconf.get('BASE_URL')).includes('//habitica.com');
+  if (enabled && !isProduction) {
     next();
   } else {
     next(new NotFound());

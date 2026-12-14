@@ -41,7 +41,7 @@
     "marketing3Header": "Többféleképpen is használhatod a Habiticát",
     "marketing3Lead1": "Töltsd le a Habiticát Androidra vagy iOS-re, hogy bárhol kipipálhasd a feladataid. Próbáld ki díjnyertes alkalmazásainkat, és tapasztald meg, milyen hatékony lehet egy friss megközelítés!",
     "marketing3Lead2Title": "Nyílt forráskódú közösség",
-    "marketing3Lead2": "Büszkék vagyunk arra, hogy nyílt forráskódú projektként működünk, amely örömmel fogadja a lelkes közösségünk hozzájárulásait. Igazítsd Habiticát a saját igényeidhez, vagy segíts, hogy mások számára is jobb legyen az élmény. Látogass el a [GitHub](https://github.com/HabitRPG/habitica/wiki/Contributing-to-Habitica) oldalunkra, ha többet szeretnél megtudni!",
+    "marketing3Lead2": "Büszkék vagyunk arra, hogy nyílt forráskódú projektként működünk, amely örömmel fogadja a lelkes közösségünk hozzájárulásait. Igazítsd a Habiticát a saját igényeidhez, vagy segíts abban, hogy a világ minden játékosa számára jobb legyen az élmény. Látogass el a [GitHub](<%= githubLink %>) oldalunkra, ha többet szeretnél megtudni!",
     "marketing4Header": "Több, mint házimunka",
     "marketing4Lead1": "Egy kis játékosság csodákat tehet az oktatásban! Törd meg a mindennapi iskolai feladatok egyhangúságát egy kis játékkal. A Habitica szórakoztató módja lehet a házi feladatok nyomon követésének, osztálytermi kihívások létrehozásának, és annak, hogy a diákok megmutathassák, mit értek el.",
     "marketing4Lead1Title": "Játékosítás az oktatásban",
@@ -86,7 +86,7 @@
     "teams": "Csoportok",
     "terms": "Felhasználási feltételek",
     "tumblr": "Tumblr",
-    "localStorageTryFirst": "Ha problémákat tapasztalsz a Habiticával, kattints az alábbi gombra a helyi tároló és a legtöbb süti törléséhez ezen a weboldalon (más weboldalak nem érintettek). A folyamat után újra be kell jelentkezned, ezért győződj meg róla, hogy ismered a bejelentkezési adataidat, amelyeket a Beállítások -> <%= linkStart %>Webhely<%= linkEnd %> menüben találhatsz.",
+    "localStorageTryFirst": "Ha problémákat tapasztalsz a Habiticával, kattints az alábbi gombra, hogy töröld a helyi tárolót és a legtöbb sütit ezen a weboldalon (más weboldalakat ez nem érint). Ezután újra be kell jelentkezned, ezért előbb győződj meg róla, hogy ismered a bejelentkezési adataidat, amelyeket itt találsz: <%= linkStart %>Beállítások -> Webhely<%= linkEnd %>.",
     "localStorageTryNext": "Ha a probléma továbbra is fennáll, kérlek, <%= linkStart %>jelents hibát<%= linkEnd %>, ha még nem tetted meg.",
     "localStorageClear": "Adatok törlése",
     "localStorageClearExplanation": "Ez a gomb törli a helyi tárolót és a legtöbb sütit, valamint kijelentkeztet.",
@@ -114,8 +114,8 @@
     "emailTaken": "Ezzel az e-mail címmel már létezik egy fiók.",
     "newEmailRequired": "Hiányzó új e-mail cím.",
     "usernameTime": "Itt az ideje beállítani a felhasználóneved!",
-    "usernameInfo": "A bejelentkezési nevek mostantól egyedi felhasználónevek, amelyek megjelennek a megjelenítendő neved mellett, ezt meghívásokhoz, csevegési @megemlítésekhez és üzenetküldéshez használhatod.<br><br>Ha többet szeretnél megtudni erről a változásról, <%= linkOpen %>látogasd meg a wikinket<%= linkClose %>.",
-    "usernameTOSRequirements": "A felhasználóneveknek meg kell felelniük a <%= termsLink %>Felhasználási feltételeknek<%= linkClose %> és a <%= guidelinesLink %>Közösségi irányelveknek<%= linkClose %>. Ha korábban nem állítottál be bejelentkezési nevet, akkor a rendszer automatikusan generált egyet.",
+    "usernameInfo": "A bejelentkezési nevek mostantól egyedi felhasználónevek, amelyek a megjelenítendő neved mellett láthatók, és meghívásokhoz, csevegési @megemlítésekhez és üzenetküldéshez használhatók.<br><br>Ha többet szeretnél megtudni erről a változásról, <%= linkOpen %>látogass el a wikinkre<%= linkClose %>.",
+    "usernameTOSRequirements": "A felhasználóneveknek meg kell felelniük a <%= termsLink %>Felhasználási feltételeknek<%= linkClose %> és a <%= guidelinesLink %>Közösségi irányelveknek<%= linkClose %>. Ha korábban nem állítottál be bejelentkezési nevet, a felhasználónevedet automatikusan generáltuk.",
     "usernameTaken": "A felhasználónév már foglalt.",
     "passwordConfirmationMatch": "A jelszó megerősítése nem egyezik a jelszóval.",
     "passwordResetPage": "Jelszó visszaállítása",
@@ -186,6 +186,6 @@
     "whatToCallYou": "Hogy szólíthatunk?",
     "acceptPrivacyTOS": "Megerősíted, hogy legalább 18 éves vagy, és hogy elolvastad és elfogadod a <%= termsLink %>Felhasználási feltételeinket<%= linkClose %> és az <%= privacyLink %>Adatvédelmi nyilatkozatunkat<%= linkClose %>",
     "missingClientHeader": "Hiányzik az x-client fejléc.",
-    "emailAddress": "",
-    "emailRequiredForSupport": ""
+    "emailAddress": "E-mail-cím",
+    "emailRequiredForSupport": "A felhasználói támogatáshoz szükségünk van egy e-mail-címre. Kérjük, add meg az e-mail-címedet a fiókod létrehozásának folytatásához."
 }

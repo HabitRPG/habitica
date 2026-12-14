@@ -1,8 +1,8 @@
 import { v4 } from 'uuid';
+import nconf from 'nconf';
 import {
   generateUser,
   translate as t,
-  sleep,
 } from '../../../helpers/api-integration/v4';
 import { model as NewsPost } from '../../../../website/server/models/newsPost';
 
@@ -19,6 +19,24 @@ describe('PUT /news/:newsID', () => {
     user = await generateUser({
       'permissions.news': true,
     });
+  });
+
+  let nconfStub;
+
+  beforeEach(() => {
+    nconfStub = sandbox.stub(nconf, 'get').callThrough();
+    nconfStub.withArgs('ENABLE_ADMIN_PANEL').returns('true');
+  });
+
+  afterEach(() => {
+    nconfStub.restore();
+  });
+
+  it('is not available when the admin panel is disabled', async () => {
+    nconfStub.withArgs('ENABLE_ADMIN_PANEL').returns('false');
+
+    await expect(user.put(`/news/${v4()}`, { title: 'Changed Title' }))
+      .to.eventually.be.rejected.and.have.property('code', 404);
   });
 
   it('disallows access to non-admins', async () => {
@@ -61,7 +79,6 @@ describe('PUT /news/:newsID', () => {
       const updatedPost = await user.put(`/news/${existingPost._id}`, {
         title: 'Changed Title',
       });
-      await sleep(0.05);
 
       expect(NewsPost.lastNewsPost().title).to.equal(updatedPost.title);
     });
@@ -72,7 +89,6 @@ describe('PUT /news/:newsID', () => {
       await user.put(`/news/${newUnpublished._id}`, {
         title: 'Changed Title',
       });
-      await sleep(0.05);
 
       expect(NewsPost.lastNewsPost()._id).to.equal(oldPost._id);
     });
@@ -84,7 +100,6 @@ describe('PUT /news/:newsID', () => {
         publishDate: new Date(),
         published: true,
       });
-      await sleep(0.05);
 
       expect(NewsPost.lastNewsPost()._id).to.equal(newUnpublished._id);
     });
@@ -95,7 +110,6 @@ describe('PUT /news/:newsID', () => {
       await user.put(`/news/${newUnpublished._id}`, {
         publishDate: Date.now() + 50000,
       });
-      await sleep(0.05);
 
       expect(NewsPost.lastNewsPost()._id).to.equal(oldPost._id);
     });

@@ -2,7 +2,7 @@ import {
   generateUser,
   createAndPopulateGroup,
   translate as t,
-  sleep,
+  waitFor,
 } from '../../../../helpers/api-integration/v3';
 import * as email from '../../../../../website/server/libs/email';
 
@@ -33,7 +33,7 @@ describe('POST /groups/:groupId/removeMember/:memberId', () => {
     invitedUser = invitees[0]; // eslint-disable-line prefer-destructuring
     member = members[0]; // eslint-disable-line prefer-destructuring
     member2 = members[1]; // eslint-disable-line prefer-destructuring
-    adminUser = await generateUser({ 'permissions.moderator': true });
+    adminUser = await generateUser({ 'permissions.userSupport': true });
   });
 
   context('All Groups', () => {
@@ -197,11 +197,12 @@ describe('POST /groups/:groupId/removeMember/:memberId', () => {
 
     it('removes new messages from a member who is removed', async () => {
       await partyLeader.post(`/groups/${party._id}/chat`, { message: 'Some message' });
-      await sleep(0.5);
-      await removedMember.sync();
 
-      expect(removedMember.notifications.find(n => n.type === 'NEW_CHAT_MESSAGE' && n.data.group.id === party._id)).to.exist;
-      expect(removedMember.newMessages[party._id]).to.not.be.empty;
+      await waitFor(async () => {
+        await removedMember.sync();
+        expect(removedMember.notifications.find(n => n.type === 'NEW_CHAT_MESSAGE' && n.data.group.id === party._id)).to.exist;
+        expect(removedMember.newMessages[party._id]).to.not.be.empty;
+      });
 
       await partyLeader.post(`/groups/${party._id}/removeMember/${removedMember._id}`);
       await removedMember.sync();

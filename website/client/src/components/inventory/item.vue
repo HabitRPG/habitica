@@ -23,6 +23,9 @@
           :item="item"
         ></slot><Sprite
           class="item-content"
+          :class="{ 'pet-item':
+            ['eggs', 'premiumHatchingPotion', 'hatchingPotions', 'food'].includes(item.pinType)
+          }"
           :image-name="itemContentClass"
         />
       </div><span
@@ -44,6 +47,12 @@
   </div>
 </template>
 
+<style lang="scss" scoped>
+  .pet-item {
+    top: -25px;
+  }
+</style>
+
 <script>
 import { v4 as uuid } from 'uuid';
 import Sprite from '@/components/ui/sprite';
@@ -55,12 +64,15 @@ export default {
   props: {
     item: {
       type: Object,
+      default: null,
     },
     itemContentClass: {
       type: String,
+      default: null,
     },
     label: {
       type: String,
+      default: null,
     },
     emptyItem: {
       type: Boolean,
@@ -76,9 +88,11 @@ export default {
     },
     active: {
       type: Boolean,
+      default: false,
     },
     highlightBorder: {
       type: Boolean,
+      default: false,
     },
   },
   data () {

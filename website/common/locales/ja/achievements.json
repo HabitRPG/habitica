@@ -165,5 +165,6 @@
     "achievementRodentRulerText": "げっ歯類ペット（モルモット、ネズミ、リス）をすべての基本色でたまごからかえしました！",
     "achievementCatsText": "ネコ科ペット（チーター、ライオン、サーベルタイガー、トラ）をすべての基本色でたまごからかえしました！",
     "achievementCats": "ネコの世話人",
-    "achievementCatsModalText": "ネコ科ペットをすべて集めました！"
+    "achievementCatsModalText": "ネコ科ペットをすべて集めました！",
+    "achievementCreatedTaskNotifText": "その調子！タスクの計画を立てるのに困ったら、1日のどの時間帯に何をしたいかを考えてみましょう。"
 }

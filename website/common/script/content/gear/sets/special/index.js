@@ -863,6 +863,30 @@ const armor = {
   summer2026Mage: {
     set: 'summer2026TigerSharkMageSet',
   },
+  fall2026Warrior: {
+    set: 'fall2026GhostPumpkinWarriorSet',
+  },
+  fall2026Rogue: {
+    set: 'fall2026SkeletalRavenRogueSet',
+  },
+  fall2026Healer: {
+    set: 'fall2026MysticCandleHealerSet',
+  },
+  fall2026Mage: {
+    set: 'fall2026PoisonMushroomMageSet',
+  },
+  winter2027Warrior: {
+    set: 'winter2027WinterSolsticeWarriorSet',
+  },
+  winter2027Rogue: {
+    set: 'winter2027JingleBellRogueSet',
+  },
+  winter2027Healer: {
+    set: 'winter2027HollyBerryHealerSet',
+  },
+  winter2027Mage: {
+    set: 'winter2027MintyStripeMageSet',
+  },
 };
 
 const armorStats = {
@@ -2036,6 +2060,30 @@ const head = {
   summer2026Mage: {
     set: 'summer2026TigerSharkMageSet',
   },
+  fall2026Warrior: {
+    set: 'fall2026GhostPumpkinWarriorSet',
+  },
+  fall2026Rogue: {
+    set: 'fall2026SkeletalRavenRogueSet',
+  },
+  fall2026Healer: {
+    set: 'fall2026MysticCandleHealerSet',
+  },
+  fall2026Mage: {
+    set: 'fall2026PoisonMushroomMageSet',
+  },
+  winter2027Warrior: {
+    set: 'winter2027WinterSolsticeWarriorSet',
+  },
+  winter2027Rogue: {
+    set: 'winter2027JingleBellRogueSet',
+  },
+  winter2027Healer: {
+    set: 'winter2027HollyBerryHealerSet',
+  },
+  winter2027Mage: {
+    set: 'winter2027MintyStripeMageSet',
+  },
 };
 
 const headStats = {
@@ -2793,6 +2841,27 @@ const shield = {
   },
   summer2026Healer: {
     set: 'summer2026PuffinHealerSet',
+  },
+  fall2026Warrior: {
+    set: 'fall2026GhostPumpkinWarriorSet',
+  },
+  fall2026Rogue: {
+    set: 'fall2026SkeletalRavenRogueSet',
+    notes: t('shieldSpecialSpring2026RogueNotes', { str: 8 }),
+  },
+  fall2026Healer: {
+    set: 'fall2026MysticCandleHealerSet',
+  },
+  winter2027Warrior: {
+    set: 'winter2027WinterSolsticeWarriorSet',
+  },
+  winter2027Rogue: {
+    set: 'winter2027JingleBellRogueSet',
+    text: t('shieldSpecialWinter2027RogueText'),
+    notes: t('shieldSpecialWinter2027RogueNotes', { str: 8 }),
+  },
+  winter2027Healer: {
+    set: 'winter2027HollyBerryHealerSet',
   },
 };
 
@@ -3556,6 +3625,30 @@ const weapon = {
   },
   summer2026Mage: {
     set: 'summer2026TigerSharkMageSet',
+  },
+  fall2026Warrior: {
+    set: 'fall2026GhostPumpkinWarriorSet',
+  },
+  fall2026Rogue: {
+    set: 'fall2026SkeletalRavenRogueSet',
+  },
+  fall2026Healer: {
+    set: 'fall2026MysticCandleHealerSet',
+  },
+  fall2026Mage: {
+    set: 'fall2026PoisonMushroomMageSet',
+  },
+  winter2027Warrior: {
+    set: 'winter2027WinterSolsticeWarriorSet',
+  },
+  winter2027Rogue: {
+    set: 'winter2027JingleBellRogueSet',
+  },
+  winter2027Healer: {
+    set: 'winter2027HollyBerryHealerSet',
+  },
+  winter2027Mage: {
+    set: 'winter2027MintyStripeMageSet',
   },
 };
 

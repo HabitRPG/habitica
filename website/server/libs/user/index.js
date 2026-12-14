@@ -73,6 +73,7 @@ const acceptablePUTPaths = _.reduce(UserSchema.paths, (accumulator, val, leaf) =
 
 const restrictedPUTSubPaths = [
   'stats.class',
+  'stats.points',
 
   'preferences.disableClasses',
   'preferences.sleep',
@@ -179,7 +180,7 @@ export async function update (req, res, { isV3 = false }) {
       ],
     }, {
       _id: 1,
-    }).exec();
+    }).lean().exec();
 
     matchingGroupsArray = _.map(matchingGroups, groupRecord => groupRecord._id);
   }
@@ -241,8 +242,23 @@ export async function update (req, res, { isV3 = false }) {
       user.preferences.tasks.mirrorGroupTasks = _.intersection(groupsToMirror, matchingGroupsArray);
     } else if (acceptablePUTPaths[key]) {
       let adjustedVal = val;
-      if (key === 'stats.lvl' && val > common.constants.MAX_LEVEL_HARD_CAP) {
-        adjustedVal = common.constants.MAX_LEVEL_HARD_CAP;
+      if (key === 'stats.lvl') {
+        if (val > common.constants.MAX_LEVEL_HARD_CAP) {
+          adjustedVal = common.constants.MAX_LEVEL_HARD_CAP;
+        } // Cap level at the absolute max
+        let allocatedStatPoints = user.stats.con + user.stats.int + user.stats.per + user.stats.str;
+        if (adjustedVal < allocatedStatPoints + user.stats.points) {
+          ['con', 'int', 'per', 'str'].forEach(stat => {
+            _.set(user, `stats.${stat}`, 0);
+          });
+          allocatedStatPoints = 0; // User has set level below the amount of stats they have; reset
+        }
+        _.set(
+          user,
+          'stats.points',
+          Math.min(adjustedVal, common.constants.MAX_STAT_POINTS) - allocatedStatPoints,
+        ); // Otherwise, they should have their level's worth to a max of 100, including allocated
+        if (user.stats.points < 0) user.stats.points = 0; // shouldn't happen but logical catch
       }
       _.set(user, key, adjustedVal);
     } else {

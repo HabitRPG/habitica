@@ -1,1 +1,22 @@
-{}
+{
+    "rebirthNew": "重生：展開新冒險！",
+    "rebirthUnlock": "你解鎖咗重生球！呢個特殊市集物品可以俾你由level 1開始重玩，同時會保留你嘅任務、成就同埋寵物等等。如果你覺得自己打爆機圓滿咗，或者想用個起始角色嘅新視角體驗吓新功能，你可以用佢嚟重獲新生！",
+    "rebirthUnlockedNewItem": "解鎖咗重生球",
+    "rebirthUnlockedOrb": "展開新冒險！",
+    "rebirthUnlockedDesc": "當你覺得打爆機圓滿咗嘅時候，就用重生球去為你嘅Habitica冒險旅程注入新動力啦！透過呢個喺市集度揾到嘅特殊物品，就可以由level 1開始重玩嘅同時又會保留你嘅任務、成就同寵物。",
+    "rebirthNewAchievement": "新成就",
+    "rebirthNewAdventure": "新嘅冒險而家要開始喇！",
+    "rebirthAchievement": "你用咗<strong><%= number %></strong>次重生球，而你已經達到嘅最高level為<strong><%= level %></strong>。",
+    "rebirthAchievementPlural": "你用咗<strong><%= number %></strong>次重生球，而你已經達到嘅最高level為<strong><%= level %></strong>。",
+    "rebirthAchievement100": "你用咗<strong><%= number %></strong>次重生球，而你已經達到嘅最高level至少有<strong>100</strong>。",
+    "rebirthStackInfo": "呢個成就會隨住你每次用重生球而累積。",
+    "rebirthBegan": "展開咗新嘅冒險",
+    "rebirthText": "展開咗<%= rebirths %>次新嘅冒險",
+    "rebirthOrb": "達到Level <%= level %>之後用咗重生球重玩。",
+    "rebirthOrb100": "達到至少Level 100之後用咗重生球重玩。",
+    "rebirthOrbNoLevel": "用咗重生球重玩。",
+    "rebirthPop": "你嘅角色會即刻重生做Level 1戰士，同時保留成就、物品同裝備。你嘅任務同埋佢哋嘅紀錄都會被保留，不過就會重設返做黃色。除咗屬於進行緊嘅挑戰同小組計劃嘅任務外，你嘅連續紀錄會被移除。你嘅金幣、經驗值、魔力同埋所有技能效果都會被移除。以上所有改動會即時生效。",
+    "rebirthName": "重生球",
+    "rebirthComplete": "你已經重生咗喇！",
+    "nextFreeRebirth": "仲有<strong><%= days %>日</strong>就有<strong>免費</strong>重生球"
+}
