@@ -83,6 +83,7 @@
 
         <h3>Stat Points</h3>
         <stats-row
+          id="stats_points"
           v-model="hero.stats.points"
           label="Unallocated"
           min="0"
@@ -90,6 +91,7 @@
           :max="maxStatPoints"
         />
         <stats-row
+          id="stats_str"
           v-model="hero.stats.str"
           label="Strength"
           color="red-label"
@@ -98,6 +100,7 @@
           step="1"
         />
         <stats-row
+          id="stats_int"
           v-model="hero.stats.int"
           label="Intelligence"
           color="blue-label"
@@ -106,6 +109,7 @@
           step="1"
         />
         <stats-row
+          id="stats_per"
           v-model="hero.stats.per"
           label="Perception"
           color="purple-label"
@@ -114,6 +118,7 @@
           step="1"
         />
         <stats-row
+          id="stats_con"
           v-model="hero.stats.con"
           label="Constitution"
           color="yellow-label"
@@ -143,6 +148,7 @@
 
         <h3>Buffs</h3>
         <stats-row
+          id="buffs_str"
           v-model="hero.stats.buffs.str"
           label="Strength"
           color="red-label"
@@ -150,6 +156,7 @@
           step="1"
         />
         <stats-row
+          id="buffs_int"
           v-model="hero.stats.buffs.int"
           label="Intelligence"
           color="blue-label"
@@ -157,6 +164,7 @@
           step="1"
         />
         <stats-row
+          id="buffs_per"
           v-model="hero.stats.buffs.per"
           label="Perception"
           color="purple-label"
@@ -164,6 +172,7 @@
           step="1"
         />
         <stats-row
+          id="buffs_con"
           v-model="hero.stats.buffs.con"
           label="Constitution"
           color="yellow-label"
