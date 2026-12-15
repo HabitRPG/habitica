@@ -16,7 +16,9 @@ export function loadProgressBar (config, instance = axios) {
   };
 
   const setupUpdateProgress = () => {
-    const update = e => NProgress.inc(calculatePercentage(e.loaded, e.total));
+    const update = e => {
+      if (e.total) NProgress.inc(calculatePercentage(e.loaded, e.total));
+    };
     instance.defaults.onDownloadProgress = update;
     instance.defaults.onUploadProgress = update;
   };
