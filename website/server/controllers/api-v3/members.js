@@ -549,6 +549,7 @@ api.getMembersForChallenge = {
  *         "completed": false,
  *       },
  *         "startDate": "2016-09-01T05:00:00.000Z",
+ *         "startString": "2016-09-01",
  *         "everyX": 1,
  *         "frequency": "weekly",
  *         "id": "b207a15e-8bfd-4aa7-9e64-1ba89699da06"

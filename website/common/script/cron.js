@@ -104,13 +104,20 @@ export function daysSince (yesterday, options = {}) {
   return startOfNow.diff(startOfYesterday, 'days');
 }
 
+function _startMoment (task) {
+  if (!task.startString && !task.startDate) return null;
+  if (task.startString) return moment(task.startString);
+  return moment(task.startDate).utcOffset(o.timezoneUtcOffset).startOf('day');
+}
+
 /*
   Should the user do this task on this date,
   given the task's repeat options and user.preferences.dayStart?
  */
 
 export function shouldDo (day, dailyTask, options = {}) {
-  if (dailyTask.type !== 'daily' || dailyTask.startDate === null || dailyTask.everyX < 1 || dailyTask.everyX > 9999) {
+  const startDate = _startMoment(dailyTask);
+  if (dailyTask.type !== 'daily' || startDate === null || dailyTask.everyX < 1 || dailyTask.everyX > 9999) {
     return false;
   }
   const o = sanitizeOptions(options);
@@ -122,8 +129,6 @@ export function shouldDo (day, dailyTask, options = {}) {
   // (startOfDayWithCDSTime), otherwise the date comparison will be wrong for some times.
   // NB: The user's day start date has already been converted to the PREVIOUS
   // day's date if the time portion was before CDS.
-
-  const startDate = moment(dailyTask.startDate).utcOffset(o.timezoneUtcOffset).startOf('day');
 
   if (startDate > startOfDayWithCDSTime.startOf('day') && !options.nextDue) {
     return false; // Daily starts in the future
@@ -185,7 +190,7 @@ export function shouldDo (day, dailyTask, options = {}) {
     const differenceInMonths = moment(startOfDayWithCDSTime).startOf('month')
       .diff(moment(startDate).startOf('month'), 'month', true);
 
-    const matchEveryX = differenceInMonths % dailyTask.everyX === 0;
+    const matchEveryX = Math.floor(differenceInMonths) % dailyTask.everyX === 0;
 
     if (dailyTask.weeksOfMonth && dailyTask.weeksOfMonth.length > 0) {
       if (daysOfTheWeek.length === 0) return false;

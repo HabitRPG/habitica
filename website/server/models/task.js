@@ -391,8 +391,18 @@ export const DailySchema = new Schema(_.defaults({
     default () {
       return moment.utc().toDate();
     },
-    required: true,
     validate: [v => v <= MAX_DATE, `Task start dates must be before ${MAX_DATE.toDateString()}`],
+  },
+  startString: {
+    $type: String,
+    default () {
+      return moment().format('YYYY-MM-DD');
+    },
+    required: true,
+    validate: [
+      v => moment(v).isValid(), 'Task start string must parse to a Date.',
+      v => moment(v).isBefore(MAX_DATE), `Task start dates must be before ${MAX_DATE.toDateString()}`,
+    ],
   },
   repeat: { // used only for 'weekly' frequency,
     m: { $type: Boolean, default: true },

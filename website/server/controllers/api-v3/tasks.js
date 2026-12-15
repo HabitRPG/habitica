@@ -101,6 +101,8 @@ const api = {};
  *                                      Only valid for type "daily"
  * @apiParam (Body) {Date} [startDate] Date when the task will first become available.
  *                                     Only valid for type "daily"
+ * @apiParam (Body) {String} [startString] Date when the task will first become available,
+ *                                         in YYYY-MM-DD string format. Only valid for type "daily"
  * @apiParam (Body) {Boolean} [up=true] Only valid for type "habit"
  *                                      If true, enables the "+" under "Directions/Action"
  *                                      for "Good habits"-
@@ -271,6 +273,8 @@ api.createUserTasks = {
  *                                      Only valid for type "daily"
  * @apiParam (Body) {Date} [startDate] Date when the task will first become available.
  *                                     Only valid for type "daily"
+ * @apiParam (Body) {String} [startString] Date when the task will first become available,
+ *                                         in YYYY-MM-DD string format. Only valid for type "daily"
  * @apiParam (Body) {Boolean} [up=true] Only valid for type "habit" If true,
  *                                      enables the "+" under "Directions/Action"
  *                                      for "Good habits"
@@ -572,6 +576,8 @@ api.getTask = {
  *                                      Only valid for type "daily"
  * @apiParam (Body) {Date} [startDate] Date when the task will first become available.
  *                                     Only valid for type "daily".
+ * @apiParam (Body) {String} [startString] Date when the task will first become available,
+ *                                         in YYYY-MM-DD string format. Only valid for type "daily"
  * @apiParam (Body) {Boolean} [up=true] Only valid for type "habit" If true, enables
  *                                      the "+" under "Directions/Action" for "Good habits".
  * @apiParam (Body) {Boolean} [down=true] Only valid for type "habit" If true, enables the
@@ -651,8 +657,9 @@ api.updateTask = {
     }
 
     if (task.type === 'daily'
-        && task.startDate
+        && (task.startString || task.startDate)
     ) {
+      task.startString = moment(task.startDate).format('YYYY-MM-DD');
       task.startDate = normalizeDailyStartDate(task.startDate, user);
 
       // If the daily task was set to repeat monthly on a day of the month, and the start date was
@@ -664,11 +671,7 @@ api.updateTask = {
         task.frequency === 'monthly'
         && task.daysOfMonth.length
       ) {
-        // We also need to aware of the user's timezone. Start date is represented as UTC, so the
-        // start date and day of month might be different
-        task.daysOfMonth = [moment(task.startDate).utcOffset(
-          -user.preferences.timezoneOffset,
-        ).date()];
+        task.daysOfMonth = [moment(task.startString).date()];
       }
       if (task.streak === undefined) task.streak = 0;
       task.streak = Math.trunc(task.streak);

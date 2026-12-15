@@ -74,6 +74,9 @@ export default function taskDefaults (task, user) {
       .add({
         hours: user.preferences.dayStart,
       });
+    const startDate = startOfDayWithCDSTime.isAfter(now)
+      ? startOfDay.clone().subtract(1, 'day').toDate()
+      : startOfDay.toDate();
 
     defaults(task, {
       streak: 0,
@@ -87,9 +90,8 @@ export default function taskDefaults (task, user) {
         su: true,
       },
       // If cron will happen today, start the daily yesterday
-      startDate: startOfDayWithCDSTime.isAfter(now)
-        ? startOfDay.clone().subtract(1, 'day').toDate()
-        : startOfDay.toDate(),
+      startDate,
+      startString: moment(startDate).format('YYYY-MM-DD'),
       everyX: 1,
       frequency: 'weekly',
       daysOfMonth: [],

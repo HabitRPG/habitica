@@ -3,6 +3,7 @@ import compact from 'lodash/compact';
 import forEach from 'lodash/forEach';
 import keys from 'lodash/keys';
 import remove from 'lodash/remove';
+import moment from 'moment';
 import validator from 'validator';
 import {
   setNextDue,
@@ -81,6 +82,7 @@ async function createTasks (req, res, options = {}) {
     }
 
     if (taskType === 'daily') {
+      newTask.startString = moment(newTask.startDate).format('YYYY-MM-DD');
       newTask.startDate = normalizeDailyStartDate(newTask.startDate, user);
     }
 
@@ -89,7 +91,7 @@ async function createTasks (req, res, options = {}) {
     // Validate that the task is valid and throw if it isn't
     // otherwise since we're saving user/challenge/group
     // and task in parallel it could save the user/challenge/group
-    // with a tasksOrder that doens't match reality
+    // with a tasksOrder that doesn't match reality
     const validationErrors = newTask.validateSync();
     if (validationErrors) throw validationErrors;
 
