@@ -104,10 +104,10 @@ export function daysSince (yesterday, options = {}) {
   return startOfNow.diff(startOfYesterday, 'days');
 }
 
-function _startMoment (task) {
+function _startMoment (task, options) {
   if (!task.startString && !task.startDate) return null;
   if (task.startString) return moment(task.startString);
-  return moment(task.startDate).utcOffset(o.timezoneUtcOffset).startOf('day');
+  return moment(task.startDate).utcOffset(options.timezoneUtcOffset).startOf('day');
 }
 
 /*
@@ -116,7 +116,7 @@ function _startMoment (task) {
  */
 
 export function shouldDo (day, dailyTask, options = {}) {
-  const startDate = _startMoment(dailyTask);
+  const startDate = _startMoment(dailyTask, options);
   if (dailyTask.type !== 'daily' || startDate === null || dailyTask.everyX < 1 || dailyTask.everyX > 9999) {
     return false;
   }
