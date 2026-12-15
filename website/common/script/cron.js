@@ -116,11 +116,11 @@ function _startMoment (task, options) {
  */
 
 export function shouldDo (day, dailyTask, options = {}) {
-  const startDate = _startMoment(dailyTask, options);
+  const o = sanitizeOptions(options);
+  const startDate = _startMoment(dailyTask, o);
   if (dailyTask.type !== 'daily' || startDate === null || dailyTask.everyX < 1 || dailyTask.everyX > 9999) {
     return false;
   }
-  const o = sanitizeOptions(options);
   const startOfDayWithCDSTime = startOfDay(defaults({ now: day }, o));
 
   // The time portion of the Start Date is never visible to
