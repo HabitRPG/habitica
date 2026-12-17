@@ -145,7 +145,9 @@ api.loginSocial = {
 // Called by apple for web authentication.
 api.redirectApple = {
   method: 'POST',
-  middlewares: [],
+  middlewares: [(req, res, next) => (req.header('x-api-user')
+    ? authWithHeaders({ optional: true })(req, res, next)
+    : next())],
   url: '/user/auth/apple',
   async handler (req, res) {
     if (req.body.id_token) {
