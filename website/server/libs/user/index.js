@@ -112,7 +112,7 @@ function checkPreferencePurchase (user, path, item) {
 export async function update (req, res, { isV3 = false }) {
   const { user } = res.locals;
 
-  let promisesForTagsRemoval = [];
+  let promiseForTagsRemoval;
 
   if (req.body['party.seeking'] !== undefined && req.body['party.seeking'] !== null) {
     user.invitations.party = {};
@@ -222,15 +222,10 @@ export async function update (req, res, { isV3 = false }) {
       });
 
       // Remove from all the tasks
-      // NOTE each tag to remove requires a query
-
-      promisesForTagsRemoval = removedTagsIds.map(tagId => Tasks.Task.updateMany({
-        userId: user._id,
-      }, {
-        $pull: {
-          tags: tagId,
-        },
-      }).exec());
+      promiseForTagsRemoval = Tasks.Task.updateMany(
+        { userId: user._id, tags: { $in: removedTagsIds } },
+        { $pull: { tags: { $in: removedTagsIds } } },
+      );
     } else if (key === 'flags.newStuff' && val === false) {
       // flags.newStuff was removed from the user schema and is only returned for compatibility
       // reasons but we're keeping the ability to set it in API v3
@@ -266,7 +261,7 @@ export async function update (req, res, { isV3 = false }) {
     }
   });
 
-  await Promise.all([user.save()].concat(promisesForTagsRemoval));
+  await Promise.all([user.save()].concat(promiseForTagsRemoval));
 
   let userToJSON = user;
 
