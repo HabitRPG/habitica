@@ -23,6 +23,13 @@
         {{ $t('siteBlockers') }}
       </router-link>
       <router-link
+        v-if="hasPermission(user, 'clientConfig')"
+        class="nav-link"
+        :to="{name: 'clientConfigs'}"
+      >
+        {{ $t('clientConfigs') }}
+      </router-link>
+      <router-link
         v-if="hasPermission(user, 'news')"
         class="nav-link"
         :to="{name: 'newsAdmin'}"
