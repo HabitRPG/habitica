@@ -9,7 +9,7 @@
         {{ $t('newStuff') }}
       </h1>
       <div
-        v-if="hasPermission(user, 'news')"
+        v-if="user && hasPermission(user, 'news')"
         class="ml-auto"
       >
         <label class="mr-3">
@@ -89,7 +89,7 @@ export default {
         .find(p => p.published && moment().isAfter(p.publishDate));
 
       this.posts = [];
-      if (this.user && (this.hasPermission(this.user, 'news'))) {
+      if (this.user && this.hasPermission(this.user, 'news')) {
         for (const post of postsFromServer) {
           if ((this.showDrafts || post.published)
               && (this.showScheduled || (moment().isAfter(post.publishDate)))) {

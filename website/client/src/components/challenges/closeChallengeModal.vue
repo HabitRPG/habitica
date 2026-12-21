@@ -363,7 +363,20 @@ export default {
   components: {
     closeX,
   },
-  props: ['challengeId', 'prize', 'flagCount'],
+  props: {
+    challengeId: {
+      type: String,
+      default: null,
+    },
+    prize: {
+      type: Number,
+      default: null,
+    },
+    flagCount: {
+      type: Number,
+      default: null,
+    },
+  },
   data () {
     return {
       winner: {},

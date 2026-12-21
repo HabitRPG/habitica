@@ -1,5 +1,8 @@
 <template>
-  <div class="d-content" v-if="allowedToChangeClass">
+  <div
+    v-if="allowedToChangeClass"
+    class="d-content"
+  >
     <tr
       v-if="!mixinData.inlineSettingMixin.modalVisible"
     >
@@ -48,8 +51,8 @@
           </div>
 
           <gem-price
-            gem-price="3"
-            icon-size="24"
+            :gem-price="3"
+            :icon-size="24"
             class="gem-price-spacing"
             :with-background="true"
           />

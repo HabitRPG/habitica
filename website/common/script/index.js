@@ -24,6 +24,7 @@ import {
   MAX_MESSAGE_LENGTH,
   MAX_GIFT_MESSAGE_LENGTH,
   MAX_WEBHOOKS,
+  MAX_DATE,
 } from './constants';
 import content from './content/index';
 import { getCurrentGalaEvent, getScheduleMatchingGroup } from './content/constants/schedule';
@@ -135,6 +136,7 @@ api.constants = {
   MAX_FIELD_HARD_CAP,
   MAX_WEBHOOKS,
   MAX_STAT_POINTS,
+  MAX_DATE,
 };
 // TODO Move these under api.constants
 api.maxLevel = MAX_LEVEL;

@@ -70,7 +70,7 @@
         <validated-text-input
           id="selectUser"
           v-model="userSearchTerm"
-          :is-valid="foundUser._id"
+          :is-valid="Boolean(foundUser._id)"
           :placeholder="$t('usernameOrUserId')"
           :invalid-issues="userInputInvalidIssues"
         />

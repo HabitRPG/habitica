@@ -26,7 +26,7 @@ api.logout = {
   method: 'GET',
   url: '/logout-server',
   async handler (req, res) {
-    if (req.logout) req.logout(); // passportjs method
+    // Clearing the cookie session also drops passport's session data.
     req.session = null;
 
     const redirectUrl = req.query.redirectToLogin === 'true' ? '/login' : '/';

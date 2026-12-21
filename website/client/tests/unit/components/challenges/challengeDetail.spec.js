@@ -34,11 +34,9 @@ describe('Challenge Detail', () => {
       },
       actions: {
         'members:getChallengeMembers': () => {},
-        'challenges:getChallenge': () => [
-          {
-            _id: '1', group: { name: '', type: '' }, memberCount: 1, name: '', summary: '', description: '', leader: '', price: 1,
-          },
-        ],
+        'challenges:getChallenge': () => ({
+          _id: '1', group: { name: '', type: '' }, memberCount: 1, name: '', summary: '', description: '', leader: { _id: 'leader-id', profile: { name: '' } }, price: 1,
+        }),
         'tasks:getChallengeTasks': () => [
           { _id: '1', type: 'habit' },
           { _id: '2', type: 'daily' },
@@ -53,6 +51,7 @@ describe('Challenge Detail', () => {
     wrapper = shallowMount(ChallengeDetailComponent, {
       store,
       localVue,
+      propsData: { challengeId: '1' },
       mocks: {
         $t: string => string,
       },

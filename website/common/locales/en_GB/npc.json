@@ -129,5 +129,7 @@
     "sellItems": "Sell Items",
     "customizationsShopText": "Want to change up your style? You came to the right place! We stock the freshest looks to fit the season.",
     "notAvailable": "This item isn't available.",
-    "paymentYouSentSubscriptionG1G1": "You sent <strong><%= name %></strong><br> a <%= months %> month Habitica subscription, and the same subscription was applied to your account for our Gift One Get One promotion!"
+    "paymentYouSentSubscriptionG1G1": "You sent <strong><%= name %></strong><br> a <%= months %> month Habitica subscription, and the same subscription was applied to your account for our Gift One Get One promotion!",
+    "showDrafts": "Show Drafts",
+    "showScheduled": "Show Scheduled"
 }

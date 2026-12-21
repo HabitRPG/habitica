@@ -32,7 +32,7 @@ describe('MessageCard', () => {
 
   beforeEach(() => {
     wrapper = shallowMount(MessageCard, {
-      propsData: { msg: message },
+      propsData: { msg: message, groupId: 'group-id', userSentMessage: false },
       store: new Store({
         state: {
           user: { data: createUser('Tester') },
