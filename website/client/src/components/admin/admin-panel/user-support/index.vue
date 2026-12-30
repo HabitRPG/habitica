@@ -25,6 +25,7 @@
                                                   [hero.auth, unModifiedHero.auth],
                                                   [hero.balance, unModifiedHero.balance],
                                                   [hero.secret, unModifiedHero.secret])"
+          @balanceChanged="updateBalance"
         />
 
         <subscription-and-perks
@@ -331,6 +332,9 @@ export default {
         // eslint-disable-next-line no-alert
         window.alert(err);
       });
+    },
+    updateBalance (value) {
+      this.hero.balance = value;
     },
     hasUnsavedChanges (...comparisons) {
       for (const index in comparisons) {

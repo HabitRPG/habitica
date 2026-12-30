@@ -100,10 +100,12 @@
           </label>
           <div class="col-sm-9">
             <input
+              id="balance"
               v-model="editedHero.balance"
               class="form-control balanceField"
               type="number"
               step="0.25"
+              @change="$emit('balanceChanged', editedHero.balance)"
             >
             <small>
               Balance is in USD, not in Gems.
