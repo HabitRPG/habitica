@@ -482,22 +482,15 @@ export async function cronWrapper (req, res) {
     user.auth.timestamps.loggedin = now;
     user.lastCron = now;
 
+    const modified = tasks.filter(task => task.isModified());
     session = await mongoose.startSession();
     await session.withTransaction(async () => {
+      modified.forEach(task => task.$session(session));
+      await Tasks.Task.bulkSave(modified, { session });
       await user.save({ session });
-      for (const index in tasks) {
-        if (Object.prototype.hasOwnProperty.call(tasks, index)) {
-          const task = tasks[index];
-          // eslint-disable-next-line no-await-in-loop
-          if (task.isModified()) await task.save({ session });
-        }
-      }
     });
 
     await Group.processQuestProgress(user, progress);
-
-    // Reload user
-    res.locals.user = await User.findOne({ _id: user._id }).exec();
     return null;
   } catch (err) {
     if (err.message !== 'CRON_ALREADY_RUNNING') {
