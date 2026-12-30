@@ -25,6 +25,8 @@ import SERVER_STATUS from './libs/serverStatus';
 connectToMongoDB();
 
 const server = http.createServer();
+// Googles load balancer has a timeout of 600s. we need to be longer.
+server.keepAliveTimeout = 610 * 1000;
 const app = express();
 
 process.on('SIGTERM', async () => {
